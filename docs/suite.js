@@ -16,6 +16,14 @@ const suite=[
   "checks": 73
  },
  {
+  "model": "ISTA-DASLab GSQ-RCO IQ2_S",
+  "n": 1,
+  "status": "Verified",
+  "sec": 521.146,
+  "tokens": 143272,
+  "checks": 59
+ },
+ {
   "model": "ISTA-DASLab GSQ-RCO IQ2_XS",
   "n": 83,
   "status": "Verified",
