@@ -1,0 +1,106 @@
+const suite=[
+ {
+  "model": "ISTA-DASLab GSQ-RCO IQ2_S",
+  "n": 83,
+  "status": "Verified",
+  "sec": 218.869,
+  "tokens": 62377,
+  "checks": 41
+ },
+ {
+  "model": "ISTA-DASLab GSQ-RCO IQ2_XS",
+  "n": 83,
+  "status": "Verified",
+  "sec": 281.541,
+  "tokens": 85008,
+  "checks": 59
+ },
+ {
+  "model": "ISTA-DASLab GSQ-RCO IQ2_XXS",
+  "n": 83,
+  "status": "Verified",
+  "sec": 222.743,
+  "tokens": 70097,
+  "checks": 25
+ },
+ {
+  "model": "ISTA-DASLab GSQ-RCO IQ3_S",
+  "n": 83,
+  "status": "Verified",
+  "sec": 169.822,
+  "tokens": 46954,
+  "checks": 16
+ },
+ {
+  "model": "ISTA-DASLab GSQ-RCO IQ3_S",
+  "n": 30,
+  "status": "Verified",
+  "sec": 1115.275,
+  "tokens": 289832,
+  "checks": 213
+ },
+ {
+  "model": "ISTA-DASLab GSQ-RCO IQ3_XXS",
+  "n": 83,
+  "status": "Verified",
+  "sec": 220.563,
+  "tokens": 65157,
+  "checks": 44
+ },
+ {
+  "model": "Unsloth UD-IQ2_XXS",
+  "n": 83,
+  "status": "Verified",
+  "sec": 531.322,
+  "tokens": 236074,
+  "checks": 68
+ },
+ {
+  "model": "Unsloth UD-IQ3_XXS",
+  "n": 83,
+  "status": "Verified",
+  "sec": 221.23,
+  "tokens": 51739,
+  "checks": 35
+ },
+ {
+  "model": "Unsloth UD-Q2_K_XL",
+  "n": 83,
+  "status": "Verified",
+  "sec": 240.146,
+  "tokens": 63556,
+  "checks": 35
+ },
+ {
+  "model": "Unsloth UD-Q3_K_XL",
+  "n": 83,
+  "status": "Verified",
+  "sec": 309.751,
+  "tokens": 50736,
+  "checks": 22
+ },
+ {
+  "model": "Unsloth UD-Q4_K_XL",
+  "n": 83,
+  "status": "Verified",
+  "sec": 269.22,
+  "tokens": 52872,
+  "checks": 38
+ },
+ {
+  "model": "Unsloth UD-Q8_K_XL",
+  "n": 83,
+  "status": "Verified",
+  "sec": 357.873,
+  "tokens": 57245,
+  "checks": 25
+ },
+ {
+  "model": "mlx-community oQ3e-MTP",
+  "n": 83,
+  "status": "Verified",
+  "sec": 313.314,
+  "tokens": 83249,
+  "checks": 31
+ }
+];

@@ -40,3 +40,9 @@ The tool test checks a function call and return value. The marker checks whether
 All 12 checkpoints that loaded passed the tool probe and independent proof replay. Splash reported that bleugreen oQ3h v2 requires a Qwen4Exp target. This is a load error. Only UD-Q4_K_XL and UD-Q8_K_XL streamed routed experts from SSD. Their initial expert slots covered 79% and 72% respectively. Splash estimated capacity for one simultaneous request alongside a full 256K context on these two. Short requests may still overlap.
 
 The fastest solve took 2m50s with ISTA-DASLab GSQ-RCO IQ3_S. The next four times were within four seconds of each other. Additional seeds and harder tasks would help distinguish these setups.
+
+### Follow-up on #30 and #1
+
+[Compare all three targets](https://studer.github.io/lean-benchmarks/#nano-suite) · [Per-trial CSV](docs/nano-suite.csv)
+
+The twelve checkpoints that loaded keep their original #83 measurements. Each receives a fresh hour on each of #30 and #1, regardless of the other outcome. The same engine, draft, effort, context, two workers and base seed apply. There is no 15-minute first-submission cutoff on these follow-ups. Each trial starts with a fresh context and cache. The solve clock excludes loading, tool probes and final independent replay. A timeout is charged 3,600 seconds. Aggregate wall tokens/s uses summed completed output divided by summed solve time. This is a single-seed comparison.

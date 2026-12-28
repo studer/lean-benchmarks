@@ -13,9 +13,13 @@
 <section><h2>What changed on a harder target?</h2>
 <p>For a restricted case related to Erdős #151, the goal is an independent set of eight vertices. Size seven is an intermediate result. Each row is a single attempt with Muse EfficientThink Q4 on Splash 1.9.2. The two budgets are separate experiments.</p>
 <div><table id="arms"></table></div><a href="strategies.csv">Download strategy results ↓</a></section>
+<section id="nano-suite"><h2>Mistral 5 Nano · three Lean targets</h2>
+<p id="progress"></p><p>One seed per checkpoint. The #83 screen allowed 15 minutes. Each follow-up allows 60 minutes, stopping on verified success. Times are minutes and seconds. A timeout counts as 60 minutes. Totals and combined wall tok/s appear after all three trials finish.</p>
+<label>Find a checkpoint<input id="findNano" type="search" placeholder="Publisher or quantisation"></label>
+<div><table id="suite"></table></div><a href="nano-suite.csv">Download individual results ↓</a></section>
 <section id="nano"><h2>Mistral 5 Nano on Splash 1.9.3</h2>
 <p>One screening run per checkpoint on Erdős #83. Each gets 15 minutes, two Maki workers and high effort. A blocked checkpoint never entered the scored comparison. Times exclude model preparation and the tool test. Wall tok/s combines both workers.</p>
 <label>Filter checkpoints<input id="quant" type="search" placeholder="Publisher or quantisation"></label>
 <div><table id="nanoTable"></table></div><a href="nano.csv">Download screening results ↓</a></section>
 <section><h2>How to read this</h2><p>These runs compare complete setups. Effort, concurrent workers, model and engine can all change together. The three tasks are fixed formal statements inspired by Erdős problems. A successful replay certifies that statement only. It does not establish that an open conjecture has been resolved.</p></section>
-<p><a href="https://github.com/studer/maths-lab">Maths Lab framework</a> · <a href="tasks.json">Read the four statements</a> · <a href="https://github.com/studer/lean-benchmarks">Methods and data on GitHub</a></p></main><script src="trials.js"></script><script src="strategies.js"></script><script src="nano.js"></script><script src="app.js"></script></html>
+<p><a href="https://github.com/studer/maths-lab">Maths Lab framework</a> · <a href="tasks.json">Read the four statements</a> · <a href="https://github.com/studer/lean-benchmarks">Methods and data on GitHub</a></p></main><script src="trials.js"></script><script src="strategies.js"></script><script src="nano.js"></script><script src="suite.js"></script><script src="app.js"></script></html>
