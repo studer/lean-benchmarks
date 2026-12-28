@@ -26,3 +26,7 @@ In strategies.csv, target is the SHA-256 of the exact UTF-8 statement. seven rec
 ## Rebuild and publish
 
 Run `python3 build.py` from the repository root. Open docs/index.html directly. There is no build service, tracking, API key or network dependency. For GitHub Pages select the main branch and /docs folder under Settings → Pages. Commit both CSV files and their generated JavaScript together.
+
+## Two-hour retries
+
+All three parallel strategies reached size 7. Independent replay verified all three milestone proofs. Parallel relays reached seven in 18:04, the hybrid in 21:23 and standard parallel in 38:50. None reached eight. Only standard parallel needed more than 300,000 tokens to reach seven in this round. The previous shorter trials produced a different ordering. [Maths Lab framework](https://github.com/studer/maths-lab)

@@ -63,5 +63,44 @@ const strategies=[
   "tok_s": 149.56,
   "target": "d22f76ab08c63ae4ba1bef38e42b80132fc02c845ab2c38793a54c293c72c435",
   "seven": null
+ },
+ {
+  "budget": "2h",
+  "arm": "parallel",
+  "verified": false,
+  "seconds": 7200,
+  "checks": 120,
+  "output": 1144006,
+  "charged": 1209542,
+  "uncertain": 65536,
+  "tok_s": 158.89,
+  "target": "d22f76ab08c63ae4ba1bef38e42b80132fc02c845ab2c38793a54c293c72c435",
+  "seven": 2330.2878983020782
+ },
+ {
+  "budget": "2h",
+  "arm": "parallel-relay",
+  "verified": false,
+  "seconds": 7200,
+  "checks": 118,
+  "output": 1129284,
+  "charged": 1227588,
+  "uncertain": 98304,
+  "tok_s": 156.84,
+  "target": "d22f76ab08c63ae4ba1bef38e42b80132fc02c845ab2c38793a54c293c72c435",
+  "seven": 1084.3735280036926
+ },
+ {
+  "budget": "2h",
+  "arm": "hybrid",
+  "verified": false,
+  "seconds": 7200,
+  "checks": 146,
+  "output": 1140935,
+  "charged": 1272007,
+  "uncertain": 131072,
+  "tok_s": 158.46,
+  "target": "d22f76ab08c63ae4ba1bef38e42b80132fc02c845ab2c38793a54c293c72c435",
+  "seven": 1283.240296125412
  }
 ];
