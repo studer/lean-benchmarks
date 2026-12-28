@@ -1,0 +1,28 @@
+# Local Lean benchmarks on Apple silicon
+
+How much faster does a local setup find a proof that Lean accepts? This dataset covers **120 Maki trials, 8 configurations, 3 fixed statements and 5 seeds per statement** on an Apple M5 Max with 64 GB unified memory. The trials total 24.53 hours of solving time.
+
+[Explore the interactive leaderboard](https://studer.github.io/lean-benchmarks/) · [Download trial data](docs/trials.csv) · [Read the exact statements](docs/tasks.json) · [Compare research strategies](docs/strategies.csv)
+
+## Results
+
+118 of 120 attempts succeeded. Among the six configurations with 15 successes, Muse EfficientThink Q4 on Splash finished first by total time. KLDQ was only about 80 seconds behind across all 15 trials. The ordering could change with another set of seeds.
+
+The repeated runs all have a one-hour ceiling. For each problem, each configuration gets five trials. A timeout costs the full hour. Rank by number verified, then total seconds. Compare median successful time separately to see typical latency without timeouts. The two runs with timeouts remain in the data.
+
+## What to compare
+
+- **Model and engine are paired.** Worker counts, effort and quantisation differ. This is a comparison of tuned setups. The data cannot isolate the effect of a single setting.
+- The tasks use fixed, formalised statements associated with Erdős #1, #30 and #83. Check the exact statements before interpreting a success. These are known mathematical targets. No claim of resolving an open problem follows from passing them.
+- The separate #151 experiment uses a restricted graph statement on 28 vertices. Only an independent set of size 8 counts. A size-7 proof is a useful intermediate result. Keep 300k aggregate token trials separate from 2h wall-clock retries. Each strategy and budget has one attempt.
+- The Lean judge fixes the theorem statement, checks candidate tactics, rejects placeholders and checks declared axiom dependencies. The runner replays successful submissions. These CSVs contain recorded outcomes, not proof certificates. The public framework is a separate implementation snapshot and cannot guarantee identical model outputs.
+
+## Files and units
+
+In trials.csv, n is the problem, rep the repeat number, seed the base seed, cc the worker count and limit the generation limit per request. sec is solve time in seconds. tokens counts completed output, api sums request durations across workers, requests counts requests and checks counts Lean submissions. Aggregate wall tok/s divides total tokens by total sec. Summed request time can exceed elapsed time. The website rounds times to the nearest second and shows minutes and seconds.
+
+In strategies.csv, target is the SHA-256 of the exact UTF-8 statement. seven records the first size-7 milestone in seconds when present. output excludes unfinished streams. charged can include uncertain reservations for aborted calls. A cancelled call charged the entire 8,192-token reservation in the hybrid 300k run, although the engine reported 12 generated on that stream. All three size-7 successes in that round fell within the common completed-output cutoff of 291,808.
+
+## Rebuild and publish
+
+Run `python3 build.py` from the repository root. Open docs/index.html directly. There is no build service, tracking, API key or network dependency. For GitHub Pages select the main branch and /docs folder under Settings → Pages. Commit both CSV files and their generated JavaScript together.

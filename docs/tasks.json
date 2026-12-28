@@ -1,0 +1,6 @@
+{
+  "01": "∃ (o : ℕ → ℝ) (_ : o =o[Filter.atTop] (1 : ℕ → ℝ)), ∀ (N : ℕ) (A : Finset ℕ), (A ⊆ Finset.Icc 1 N ∧ Function.Injective (fun S : ↥A.powerset => S.val.sum id)) → (1 / 4 - o A.card) * 2 ^ A.card / (A.card : ℝ).sqrt ≤ N",
+  "30": "∀ (N : ℕ) (A : Finset ℕ), A ⊆ Finset.Icc 1 N → (∀ ⦃a b c d : ℕ⦄, a ∈ A → b ∈ A → c ∈ A → d ∈ A → b < a → d < c → a - b = c - d → a = c ∧ b = d) → (A.card : ℝ) ≤ (N : ℝ).sqrt + (N : ℝ) ^ (4⁻¹ : ℝ) + 1",
+  "83": "∀ n : ℕ, ∃ F : Finset (Finset (Fin (4 * n))), (∀ A ∈ F, A.card = 2 * n) ∧ (∀ A ∈ F, ∀ B ∈ F, 2 ≤ (A ∩ B).card) ∧ F.card = ((4 * n).choose (2 * n) - (2 * n).choose n ^ 2) / 2",
+  "151-restricted": "∀ G : SimpleGraph (Fin 28), G.CliqueFree 3 →\n    (∀ v : Fin 28, 6 ≤ (univ.filter (G.Adj v)).card ∧ (univ.filter (G.Adj v)).card ≤ 7) →\n    12 ≤ (univ.filter (fun v : Fin 28 => (univ.filter (G.Adj v)).card = 7)).card →\n    Even (univ.filter (fun v : Fin 28 => (univ.filter (G.Adj v)).card = 7)).card →\n    ∃ s, G.IsNIndepSet 8 s"
+}
