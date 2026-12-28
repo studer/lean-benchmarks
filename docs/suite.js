@@ -112,6 +112,14 @@ const suite=[
   "checks": 59
  },
  {
+  "model": "Unsloth UD-IQ3_XXS",
+  "n": 1,
+  "status": "Verified",
+  "sec": 598.433,
+  "tokens": 144494,
+  "checks": 92
+ },
+ {
   "model": "Unsloth UD-Q2_K_XL",
   "n": 83,
   "status": "Verified",
