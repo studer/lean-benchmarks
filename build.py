@@ -3,7 +3,7 @@ import csv, hashlib, json
 from pathlib import Path
 d=Path(__file__).resolve().parent/'docs'
 tasks=json.loads((d/'tasks.json').read_text())
-for name in ['trials','strategies']:
+for name in ['trials','strategies','nano']:
     with (d/(name+'.csv')).open() as f:
         rows=list(csv.DictReader(f))
     for row in rows:
@@ -14,6 +14,14 @@ for name in ['trials','strategies']:
         assert len(rows)==len({(r['model'],r['seed'],r['n']) for r in rows})==120
         assert sum(r['status']=='Verified' for r in rows)==118
         assert all(0<r['sec']<=3600 and r['n'] in (1,30,83) for r in rows)
+    elif name=='nano':
+        assert len(rows)==len({r['model'] for r in rows})==13
+        for r in rows:
+            assert r['status'] in ('Verified','Timeout','Blocked')
+            if r['status']=='Blocked':
+                assert r['sec'] is None
+            else:
+                assert 0<r['sec']<=900 and r['checks']>0 and r['tokens']>0 and r['tool']
     else:
         assert len(rows)==len({(r['budget'],r['arm']) for r in rows})
         for row in rows:

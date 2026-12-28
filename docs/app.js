@@ -43,3 +43,9 @@ for(const id of ['problem','engine','model'])$(id).oninput=render
 $('reset').onclick=()=>{for(const id of ['problem','engine','model'])$(id).value='';render()}
 render()
 table('arms',['Strategy','Budget','Size 8','Size 7','Elapsed','Wall tok/s','Checks'],strategies.map(x=>[x.arm,x.budget,x.verified?'Verified':'Unsolved',x.seven,x.seconds,x.tok_s,x.checks]),[3,4])
+function showNano(){
+ const rows=nano.filter(r=>r.model.toLowerCase().includes($('quant').value.trim().toLowerCase()))
+ table('nanoTable',['Checkpoint','Result','Time','Wall tok/s','Checks','Tool test','Template marker'],rows.map(r=>[r.model,r.status,r.sec,r.sec?Math.round(10*r.tokens/r.sec)/10:null,r.checks,r.tool?'Pass':'—',r.marker==null?'—':r.marker?'Kept':'Dropped']),[2])
+}
+$('quant').oninput=showNano
+showNano()

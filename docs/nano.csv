@@ -1,0 +1,14 @@
+model,status,sec,tokens,checks,tool,marker,history_reasoning,history_tools
+ISTA-DASLab GSQ-RCO IQ3_S,Verified,169.82,46954,16,True,True,51,51
+ISTA-DASLab GSQ-RCO IQ2_S,Verified,218.87,62377,41,True,True,66,66
+ISTA-DASLab GSQ-RCO IQ3_XXS,Verified,220.56,65157,44,True,True,63,63
+Unsloth UD-IQ3_XXS,Verified,221.23,51739,35,True,True,58,58
+ISTA-DASLab GSQ-RCO IQ2_XXS,Verified,222.74,70097,25,True,True,65,65
+Unsloth UD-Q2_K_XL,Verified,240.15,63556,35,True,True,49,49
+Unsloth UD-Q4_K_XL,Verified,269.22,52872,38,True,True,56,56
+ISTA-DASLab GSQ-RCO IQ2_XS,Verified,281.54,85008,59,True,True,92,92
+Unsloth UD-Q3_K_XL,Verified,309.75,50736,22,True,True,47,47
+mlx-community oQ3e-MTP,Verified,313.31,83249,31,True,True,57,57
+Unsloth UD-Q8_K_XL,Verified,357.87,57245,25,True,True,42,42
+Unsloth UD-IQ2_XXS,Verified,531.32,236074,68,True,True,122,122
+bleugreen oQ3h-MTP,Blocked,,,,,,0,0

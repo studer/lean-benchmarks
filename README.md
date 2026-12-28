@@ -30,3 +30,13 @@ Run `python3 build.py` from the repository root. Open docs/index.html directly. 
 ## Two-hour retries
 
 All three parallel strategies reached size 7. Independent replay verified all three milestone proofs. Parallel relays reached seven in 18:04, the hybrid in 21:23 and standard parallel in 38:50. None reached eight. Only standard parallel needed more than 300,000 tokens to reach seven in this round. The previous shorter trials produced a different ordering. [Maths Lab framework](https://github.com/studer/maths-lab)
+
+## Mistral 5 Nano screening
+
+[See the separate results](docs/nano.csv) for NemoChonk Nano 95B A7B Preview. The two MLX and eleven GGUF checkpoints share one local tlwu DFlash2 draft on Splash 1.9.3. The MTP suffix identifies a checkpoint. We selected DFlash2 for decoding. Tests ran serially after downloads finished. Maki 0.8.3 used two concurrent workers, base seed 110000, high effort, 256K context and fresh tactic submissions on the same #83 target. A 900-second clock starts after the tool probe. Success requires independent Lean replay.
+
+The tool test checks a function call and return value. The marker checks whether the template preserves a synthetic reasoning field across the tool call. History counts show how many follow-up requests included a reasoning field and how many included a tool result. They cannot establish how the model used the information. Wall throughput counts completed tokens across both workers per solving second. A single seed makes these results exploratory. Keep them separate from the five-seed leaderboard.
+
+All 12 checkpoints that loaded passed the tool probe and independent proof replay. Splash reported that bleugreen oQ3h v2 requires a Qwen4Exp target. This is a load error. Only UD-Q4_K_XL and UD-Q8_K_XL streamed routed experts from SSD. Their initial expert slots covered 79% and 72% respectively. Splash estimated capacity for one simultaneous request alongside a full 256K context on these two. Short requests may still overlap.
+
+The fastest solve took 2m50s with ISTA-DASLab GSQ-RCO IQ3_S. The next four times were within four seconds of each other. Additional seeds and harder tasks would help distinguish these setups.
