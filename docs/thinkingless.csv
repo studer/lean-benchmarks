@@ -1,4 +1,5 @@
 model,n,status,sec,tokens,checks
+IQ3_M,30,Verified,744.233,166013,64
 IQ3_M,83,Verified,292.252,63695,17
 Q4_K_M,1,Verified,425.12,82915,29
 Q4_K_M,30,Verified,739.15,167999,60
