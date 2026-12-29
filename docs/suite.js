@@ -225,6 +225,14 @@ const suite=[
  },
  {
   "model": "Unsloth UD-Q8_K_XL",
+  "n": 1,
+  "status": "Verified",
+  "sec": 710.588,
+  "tokens": 107060,
+  "checks": 56
+ },
+ {
+  "model": "Unsloth UD-Q8_K_XL",
   "n": 30,
   "status": "Verified",
   "sec": 1111.579,
