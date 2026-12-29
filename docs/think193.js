@@ -1,1 +1,1 @@
-const think193=[{"model": "Q4_K_M", "n": 30, "status": "Verified", "sec": 739.15, "tokens": 167999, "checks": 60}, {"model": "Q4_K_M", "n": 83, "status": "Verified", "sec": 213.072, "tokens": 45557, "checks": 14}];
+const think193=[{"model": "Q4_K_M", "n": 1, "status": "Verified", "sec": 425.12, "tokens": 82915, "checks": 29}, {"model": "Q4_K_M", "n": 30, "status": "Verified", "sec": 739.15, "tokens": 167999, "checks": 60}, {"model": "Q4_K_M", "n": 83, "status": "Verified", "sec": 213.072, "tokens": 45557, "checks": 14}];
