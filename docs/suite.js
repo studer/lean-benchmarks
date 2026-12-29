@@ -233,6 +233,14 @@ const suite=[
  },
  {
   "model": "mlx-community oQ3e-MTP",
+  "n": 30,
+  "status": "Verified",
+  "sec": 1712.171,
+  "tokens": 440522,
+  "checks": 152
+ },
+ {
+  "model": "mlx-community oQ3e-MTP",
   "n": 83,
   "status": "Verified",
   "sec": 313.314,
