@@ -1,3 +1,4 @@
 model,n,status,sec,tokens,checks
+Unsloth UD-Q4_K_XL,1,Verified,611.963,129962,65
 Unsloth UD-Q4_K_XL,30,Verified,830.472,180038,42
 Unsloth UD-Q4_K_XL,83,Verified,215.098,43483,28
