@@ -84,3 +84,15 @@ function showmuse193(){
 $('findmuse193').oninput=showmuse193
 showmuse193()
 $("muse193progress").textContent=muse193.length+" recorded trials"
+
+function showthink193(){
+ const rows=[...new Set(think193.map(r=>r.model))].filter(m=>m.toLowerCase().includes($('findthink193').value.trim().toLowerCase())).map(m=>{
+  const g=think193.filter(r=>r.model===m),sum=k=>g.reduce((s,r)=>s+r[k],0)
+  const one=n=>{const r=g.find(v=>v.n===n);return !r?null:r.status==='Verified'?r.sec:(n===83?900:3600)}
+  return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,g.length===3?sum('sec'):null,g.length===3?Math.round(10*sum('tokens')/sum('sec'))/10:null]
+ }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
+ table('think193',['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
+}
+$('findthink193').oninput=showthink193
+showthink193()
+$("think193progress").textContent=think193.length+" of 30 trials completed"
