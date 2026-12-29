@@ -60,3 +60,15 @@ function showSuite(){
 }
 $('findNano').oninput=showSuite
 showSuite()
+
+function showpaired193(){
+ const rows=[...new Set(paired193.map(r=>r.model))].filter(m=>m.toLowerCase().includes($('findpaired193').value.trim().toLowerCase())).map(m=>{
+  const g=paired193.filter(r=>r.model===m),sum=k=>g.reduce((s,r)=>s+r[k],0)
+  const one=n=>{const r=g.find(v=>v.n===n);return !r?null:r.status==='Verified'?r.sec:3600}
+  return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,g.length===3?sum('sec'):null,g.length===3?Math.round(10*sum('tokens')/sum('sec'))/10:null]
+ }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
+ table('paired193',['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
+}
+$('findpaired193').oninput=showpaired193
+showpaired193()
+$("paired193progress").textContent=paired193.length+" recorded trials"
