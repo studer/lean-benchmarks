@@ -46,3 +46,9 @@ The fastest solve took 2m50s with ISTA-DASLab GSQ-RCO IQ3_S. The next four times
 [Compare all three targets](https://studer.github.io/lean-benchmarks/#nano-suite) · [Per-trial CSV](docs/nano-suite.csv)
 
 The twelve checkpoints that loaded keep their original #83 measurements. Each receives a fresh hour on each of #30 and #1, regardless of the other outcome. The same engine, draft, effort, context, two workers and base seed apply. There is no 15-minute first-submission cutoff on these follow-ups. Each trial starts with a fresh context and cache. The solve clock excludes loading, tool probes and final independent replay. A timeout is charged 3,600 seconds. Aggregate wall tokens/s uses summed completed output divided by summed solve time. This is a single-seed comparison.
+
+### Fresh seeds on Splash 1.9.3
+
+[Paired trials](docs/matched.csv) compare the first-round winner, Unsloth Nano UD-IQ3_XXS, with Muse EfficientThink Q4_LynnStyle. The model column includes the base seed. Each ran all three statements with seeds 220000, 330000, 440000 and 550000. The order alternated by seed and task. Each model used its own compatible draft. Both verified 12/12. Aggregate solve times were 7,319 s for Nano and 6,444 s for EfficientThink. Nano spent 1,255 s longer on #30 at seed 330000 alone, so this comparison is sensitive to individual trials.
+
+The separate Muse GGUF screen uses the original base seed of 110000 on all three statements, 900 seconds for #83 and 3,600 seconds each for #30 and #1. It covers nine Unsloth and four ISTA-DASLab GSQ-RCO checkpoints on the same Splash and Maki versions as the paired trials.
