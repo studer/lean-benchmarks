@@ -1,4 +1,5 @@
 model,n,status,sec,tokens,checks
+ISTA-DASLab GSQ-RCO IQ3_XXS,30,Verified,1681.023,374071,185
 ISTA-DASLab GSQ-RCO IQ3_XXS,83,Verified,359.185,91922,32
 Unsloth UD-Q4_K_XL,1,Verified,611.963,129962,65
 Unsloth UD-Q4_K_XL,30,Verified,830.472,180038,42
