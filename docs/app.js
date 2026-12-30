@@ -107,3 +107,5 @@ $('magprogress').textContent=mag059.filter(r=>r[1]===83).length+' of 3 checkpoin
 
 table('pitable',['Agent','Erdős #','Result','Time','Tokens','Checks','Wall tok/s'],agentTrials,[3])
 table('nanodecode',['Requests','Total tok/s','Per request tok/s'],[[1,123.70,123.70],[2,167.90,83.95],[8,222.24,27.78]],[])
+
+table('hybridtable',['Model','Size 8','Elapsed','Size 6','Size 7','Checks','Output tokens','Wall tok/s','Recoveries'],hybridRows,[2,3,4])
