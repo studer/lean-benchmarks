@@ -96,3 +96,11 @@ function showthink193(){
 $('findthink193').oninput=showthink193
 showthink193()
 $("think193progress").textContent=think193.length+" of 30 trials completed"
+
+function showMagnitude(){
+ const rows=mag059.filter(r=>r[0].toLowerCase().includes($('findmag').value.trim().toLowerCase()))
+ table('magtable',['Checkpoint','Erdős #','Result','Time','Tokens','Checks','Wall tok/s'],rows,[3])
+}
+$('findmag').oninput=showMagnitude
+showMagnitude()
+$('magprogress').textContent=mag059.length+' of 9 trials completed'
