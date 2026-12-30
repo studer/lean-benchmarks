@@ -52,3 +52,11 @@ The twelve checkpoints that loaded keep their original #83 measurements. Each re
 [Paired trials](docs/matched.csv) compare the first-round winner, Unsloth Nano UD-IQ3_XXS, with Muse EfficientThink Q4_LynnStyle. The model column includes the base seed. Each ran all three statements with seeds 220000, 330000, 440000 and 550000. The order alternated by seed and task. Each model used its own compatible draft. Both verified 12/12. Aggregate solve times were 7,319 s for Nano and 6,444 s for EfficientThink. Nano spent 1,255 s longer on #30 at seed 330000 alone, so this comparison is sensitive to individual trials.
 
 The separate Muse GGUF screen uses the original base seed of 110000 on all three statements, 900 seconds for #83 and 3,600 seconds each for #30 and #1. It covers nine Unsloth and four ISTA-DASLab GSQ-RCO checkpoints on the same Splash and Maki versions as the paired trials.
+
+## Hybrid 2.1 repair comparison
+
+[Paired results](docs/hybrid151-comparison.csv) · [Original CSV](docs/hybrid151.csv) · [Repair changes](https://github.com/studer/maths-lab/commit/60db7027fc787c66681e1713fa5597619d9f5ad1)
+
+The restricted #151 statement, seed 110000, two workers, high effort, 256K context, model-specific drafts, Splash 1.9.3 and Maki 0.8.3 match across the Mistral UD-IQ3_XXS trials. Both started fresh. The operator stopped the repair run at 3,797.551 seconds. The comparison truncates the original run to that same elapsed time. Neither size seven nor eight was verified within either window. The stopped trial is excluded from two-hour rankings. The Muse trials are original baselines only. No operator hints were used. The judge checks size 6 and 7 separately if submitted. Only size 8 solves this target.
+
+Checks count distinct main submissions recorded by the runner. The repair version preserves an editable draft when a new submission fails the input guard. Such rejected submissions can be logged separately, so counts are descriptive. Edit and full calls include repeats, invalid submissions and unsuccessful attempts. Reviews count recorded critic responses. Timings are in seconds. Output counts completed generations by the matched cutoff, including critic work. Automatic recoveries use the original deadline. A restarted run is indicative only. This is a single-seed comparison of the complete update.

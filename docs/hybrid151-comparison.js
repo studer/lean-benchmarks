@@ -1,0 +1,1 @@
+const repairRows=[["Mistral UD-IQ3_XXS", "Original", "Partial window", 3797.551, null, null, 181, 847330, 223.13, 0, 0, 199, 7], ["Mistral UD-IQ3_XXS", "Repair", "Stopped early", 3797.551, null, null, 98, 901919, 237.5, 0, 26, 95, 5]];

@@ -109,3 +109,6 @@ table('pitable',['Agent','Erdős #','Result','Time','Tokens','Checks','Wall tok/
 table('nanodecode',['Requests','Total tok/s','Per request tok/s'],[[1,123.70,123.70],[2,167.90,83.95],[8,222.24,27.78]],[])
 
 table('hybridtable',['Model','Size 8','Elapsed','Size 6','Size 7','Checks','Output tokens','Wall tok/s','Recoveries'],hybridRows,[2,3,4])
+
+table('repairtable',['System','Run status','Size 7','Size 8','Checks','Edits','Full submissions','Wall tok/s','Reviews'],
+ repairRows.map(r=>[r[1],r[2],r[5],'Unverified',r[6],r[10],r[11],r[8],r[12]]),[2])

@@ -1,0 +1,3 @@
+model,system,run_status,size8_verified,seconds,size6_seconds,size7_seconds,checks,tokens,wall_tok_s,recoveries,edit_calls,full_calls,critic_reviews
+Mistral UD-IQ3_XXS,Original,Partial window,false,3797.551,,,181,847330,223.13,0,0,199,7
+Mistral UD-IQ3_XXS,Repair,Stopped early,false,3797.551,,,98,901919,237.5,0,26,95,5
