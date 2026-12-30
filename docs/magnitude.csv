@@ -1,4 +1,5 @@
 model,n,status,sec,tokens,checks,wall_tok_s
+EQ2,83,Timeout,900.0,47774,38,53.1
 EQ3,83,Timeout,900.0,51928,16,57.7
 EQ4,30,Verified,2540.216,123015,25,48.4
 EQ4,83,Timeout,900.0,43143,17,47.9
