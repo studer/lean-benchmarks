@@ -103,7 +103,7 @@ function showMagnitude(){
 }
 $('findmag').oninput=showMagnitude
 showMagnitude()
-$('magprogress').textContent=mag059.length+' scored trials. EQ4 #1 was stopped early and excluded. EQ3 and EQ2 were not run.'
+$('magprogress').textContent=mag059.filter(r=>r[1]===83).length+' of 3 checkpoints tested on #83. The earlier EQ4 result for #30 is shown separately. The interrupted #1 trial is excluded.'
 
 table('pitable',['Agent','Erdős #','Result','Time','Tokens','Checks','Wall tok/s'],agentTrials,[3])
 table('nanodecode',['Requests','Total tok/s','Per request tok/s'],[[1,123.70,123.70],[2,167.90,83.95],[8,222.24,27.78]],[])
