@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const read = path => fs.readFileSync(__dirname + '/docs/' + path, 'utf8');
 const context = vm.createContext({});
-for (const [,src] of read('index.html').matchAll(/<script src="([^"]+)"/g)) {
+for (const [,url] of read('index.html').matchAll(/<script src="([^"]+)"/g)) {
+  const src = url.split('?')[0];
   if (src === 'app.js') break;
   vm.runInContext(read(src), context, {filename:src});
 }
