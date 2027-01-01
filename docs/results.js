@@ -124,3 +124,15 @@ function results({query, study, engine, problem, sort, reverse}) {
       return words.every(w => text.includes(w));
     }).sort(orderBy(sort, reverse));
 }
+
+function chartData(groups) {
+  const problems = [...new Set(groups.flatMap(g => g.runs.map(r => r.n)))].sort((a,b) => a-b);
+  const bySeed = problems.length === 1;
+  const key = r => bySeed ? r.seed : r.n;
+  const keys = bySeed ? [...new Set(groups.flatMap(g => g.runs.map(key)))].filter(Boolean).sort((a,b) => a-b) : problems;
+  if (keys.length < 2) return [];
+  return keys.map(k => ({
+    label: bySeed ? 'Seed ' + k : 'Erdős #' + k,
+    values: groups.map(g => summarize({...g, items:g.runs.filter(r => key(r) === k)}))
+  }));
+}

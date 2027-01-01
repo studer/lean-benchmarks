@@ -38,3 +38,14 @@ for (const field of ['median','total','speed','rate']) {
   assert.ok(sorted.every((n,i) => !i || n >= sorted[i-1]));
 }
 console.log('Checked',search({}).length,'setups across',studies.length,'experiments.');
+
+const chartData = vm.runInContext('chartData', context);
+const tasks = chartData(main);
+assert.deepEqual(Array.from(tasks,t => t.label), ['Erdős #1','Erdős #30','Erdős #83']);
+main.forEach((g,i) => assert.ok(Math.abs(g.total - tasks.reduce((sum,t) => sum + t.values[i].total,0)) < 1e-6));
+const seeds = chartData(search({study:'main',problem:30}));
+assert.equal(seeds.length,5);
+assert.ok(seeds.every(s => s.values.every(g => g.runs.length === 1 && g.runs[0].n === 30)));
+const sparse = chartData(search({study:'magnitude'}));
+assert.equal(sparse[0].values.filter(v => v === null).length,2);
+assert.equal(chartData(search({study:'arms'})).length,0);

@@ -108,12 +108,84 @@ function table(head, body, best = new Map()) {
   return `<div class="scroll" tabindex="0"><table><thead><tr>${head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead>
     <tbody>${body.map(row => '<tr>' + row.map((x,i) => i ? `<td${best.get(row) === i ? ' class="best"' : ''}>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('') + '</tr>').join('')}</tbody></table></div>`;
 }
-function comparison(groups) {
+const metrics = {
+  total: ['Total time', time],
+  median: ['Median verified time', time],
+  rate: ['Verification rate', n => +(100*n).toFixed(1) + '%'],
+  speed: ['Throughput', n => n.toFixed(1) + ' tok/s'],
+  checks: ['Lean checks', fmt],
+  seven: ['Time to size 7', time]
+};
+function charts(groups, labels, matched, field) {
+  const breakdown = chartData(groups);
+  const format = metrics[field][1];
+  const value = g => field === 'seven' ? g?.runs[0].seven : g?.[field];
+  const scale = list => field === 'rate' ? 1 : Math.max(1,...list.map(g => value(g) ?? 0));
+  const fastest = matched && field === 'total' && groups.every(g => g.rate === 1)
+    ? Math.min(...groups.map(g => g.total)) : null;
+  function bars(list, max, overview) {
+    return list.map((g,i) => {
+      const n = value(g);
+      const letter = String.fromCharCode(65+i);
+      const gap = fastest != null && Math.round(n-fastest) > 0 ? `+${time(n-fastest)}` : '';
+      const status = !g ? 'No run' : g.rate == null ? g.verified :
+        g.verified + ' verified' + (g.runs.some(r => r.status === 'Timeout') ? ' · timeout' : '');
+      const note = overview || (g && g.rate !== 1 && field !== 'rate') ? status : '';
+      const detail = !overview && g?.runs.length === 1 && g.rate === 0 ? g.runs[0].status : note;
+      return `<div class="series">
+        <span class="key" aria-hidden="true">${letter}</span>
+        <div class="${overview ? 'model' : 'sr'}">${esc(labels[i])}${overview ? `<small>${esc(note)}</small>` : ''}</div>
+        <div class="rail" aria-hidden="true">${n == null ? '' : `<i style="width:${100*n/max}%"></i>`}</div>
+        <div class="value">${n == null ? (g ? '—' : 'No run') : format(n)}
+          ${gap ? `<small>${gap}</small>` : !overview && g && detail ? `<small>${esc(detail)}</small>` : ''}
+        </div>
+      </div>`;
+    }).join('');
+  }
+  const max = scale(breakdown.flatMap(item => item.values));
+  const caption = fastest != null ? 'Gaps are relative to the shortest total.' :
+    field === 'median' ? 'Only verified attempts enter the median.' :
+    field === 'seven' ? 'Size 7 is an intermediate milestone. A dash means no proof was recorded.' :
+    field === 'total' ? 'Totals include elapsed time for unsuccessful attempts.' : '';
+  return `<div class="overview">${bars(groups,scale(groups),true)}</div>
+    ${caption ? `<small>${caption}</small>` : ''}
+    ${breakdown.length ? `<div class="breakdown">${breakdown.map(b =>
+      `<section><h3>${b.label}</h3>${bars(b.values,max,false)}</section>`).join('')}</div>` : ''}`;
+}
+function showComparison(groups) {
   const same = groups.every(g => g.experiment.id === groups[0].experiment.id);
   const keys = g => g.runs.map(r => `#${r.n} · ${r.seed ?? '—'}`);
   const all = [...new Set(groups.flatMap(keys))].sort((a,b) => a.localeCompare(b,'en',{numeric:true}));
   const matched = same && groups.every(g => g.runs.length === all.length && g.rate != null);
   const labels = groups.map(g => g.model + (same ? '' : ' · ' + g.experiment.label));
+  const graph = groups.every(g => g.runs[0].n === 151);
+  const options = Object.keys(metrics).filter(field => field !== 'seven' || graph);
+  const task = el('problem').value ? ' · #' + el('problem').value : '';
+  show('Compare setups' + task,`<div class="tools">
+    <div role="group" aria-label="Comparison view">
+      <button id="plot" aria-pressed="true">Charts</button>
+      <button id="data" aria-pressed="false">Table</button>
+    </div>
+    <select id="metric" aria-label="Chart metric">${options.map(k =>
+      `<option value="${k}">${metrics[k][0]}</option>`).join('')}</select>
+    </div>
+    ${matched ? `<p>${groups[0].experiment.note}</p>` :
+      '<p class="warn">Experiments, task coverage or run lengths differ. Check budgets and trial counts before comparing totals. A dash means no measurement.</p>'}
+    <div id="plots"></div>
+    <div id="numbers" hidden>${comparisonTable(groups,labels,matched,keys,all)}</div>`);
+  const metric = el('metric');
+  if (graph && groups.some(g => g.runs[0].seven != null)) metric.value = 'seven';
+  metric.onchange = () => { el('plots').innerHTML = charts(groups,labels,matched,metric.value); };
+  metric.onchange();
+  for (const button of [el('plot'),el('data')]) button.onclick = () => {
+    const plot = button.id === 'plot';
+    el('plot').setAttribute('aria-pressed',plot);
+    el('data').setAttribute('aria-pressed',!plot);
+    el('plots').hidden = metric.hidden = !plot;
+    el('numbers').hidden = plot;
+  };
+}
+function comparisonTable(groups,labels,matched,keys,all) {
   const rows = [];
   const best = new Map();
   const metric = (label,fn) => rows.push([label,...groups.map(fn)]);
@@ -162,9 +234,7 @@ function comparison(groups) {
     const r = g.runs[keys(g).indexOf(key)];
     return !r ? '—' : r.status === 'Verified' ? time(r.sec) : r.status + (r.sec ? ' · ' + time(r.sec) : '');
   });
-  return (matched ? `<p>${groups[0].experiment.note}</p>` :
-    '<p class="warn">These setups have different experiments, coverage or incomplete runs. Compare matching tasks and budgets. A dash means no measurement.</p>') +
-    (best.size ? '<p>Green marks the shortest total when every attempt was verified.</p>' : '') +
+  return (best.size ? '<p>Green marks the shortest total when every attempt was verified.</p>' : '') +
     table(['Metric / task · seed', ...labels],rows,best);
 }
 function details(g) {
@@ -193,7 +263,7 @@ function show(title,html) {
 }
 el('compare').onclick = () => {
   const groups = [...selected].map(id => summarize(catalogue.find(g => g.id === id),el('problem').value));
-  show('Compare setups',comparison(groups));
+  showComparison(groups);
 };
 el('rows').onclick = e => {
   const g = visible.find(item => item.id === e.target.dataset.open);

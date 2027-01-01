@@ -10,7 +10,7 @@
 
 Compare **eight configurations** on an Apple M5 Max with 64 GB of unified memory. Each ran the same three statements with five seeds per statement, for 120 Maki trials and 24.53 hours of solving time.
 
-[Search all experiments](https://studer.github.io/lean-benchmarks/) or jump to the [main benchmark](https://studer.github.io/lean-benchmarks/?study=main), [three finalists on shared seeds](https://studer.github.io/lean-benchmarks/?study=matched) or [restricted graph tests](https://studer.github.io/lean-benchmarks/?problem=151). Select two to four setups and choose **Compare** for a breakdown by problem and seed. Open a model name for individual trials. The CSV button exports the current view.
+[Search all experiments](https://studer.github.io/lean-benchmarks/) or jump to the [main benchmark](https://studer.github.io/lean-benchmarks/?study=main), [three finalists on shared seeds](https://studer.github.io/lean-benchmarks/?study=matched) or [restricted graph tests](https://studer.github.io/lean-benchmarks/?problem=151). Select two to four setups and choose **Compare** to chart time, verification rate, throughput or Lean checks. The breakdown uses a common scale across problems, or across seeds when you filter to one problem. Choose **Table** for individual results. Open a model name for individual trials. The CSV button exports the current view.
 
 Some experiments reuse trials. The shared-seed view combines the paired finalists with the four corresponding Muse seeds from five.csv. The Nano screen adds probe details to the existing #83 attempts. Compare within an experiment to keep time budgets and task coverage consistent.
 
