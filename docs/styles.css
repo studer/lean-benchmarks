@@ -11,7 +11,7 @@ p,h1,h2 { margin:0 }
 header,footer,nav,.home,.bar,.hint,#selection,#export { display:flex; align-items:center; gap:10px }
 [hidden] { display:none!important }
 header,footer { justify-content:space-between; padding:24px 0; font-size:15px; font-weight:500 }
-.home img { border-radius:4px }
+header { padding:19px 0 }
 nav { gap:26px }
 .intro { position:relative; overflow:hidden; isolation:isolate; background:#171525; border-radius:22px }
 .intro:before { content:""; position:absolute; z-index:-1; height:100%; aspect-ratio:1.76; right:0; background:linear-gradient(90deg,#171525,transparent 33%),url(cover.svg) right center / auto 100% no-repeat }
@@ -110,6 +110,7 @@ dialog h2 { font-size:26px; overflow-wrap:anywhere }
 @media(max-width:740px) {
   body { padding:0 5% }
   header,footer { font-size:14px; padding:19px 0 }
+  header { padding:13px 0 }
   nav { gap:16px }
   .intro { border-radius:16px }
   .intro:before { width:100%; height:auto; bottom:0; right:0; background-image:linear-gradient(#171525,transparent 26%),url(cover.svg) }
