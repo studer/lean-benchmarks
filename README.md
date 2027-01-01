@@ -1,8 +1,16 @@
-# Local Lean benchmarks on Apple silicon
+<div align="center">
 
-How much faster does a local setup find a proof that Lean accepts? This dataset covers **120 Maki trials, 8 configurations, 3 fixed statements and 5 seeds per statement** on an Apple M5 Max with 64 GB unified memory. The trials total 24.53 hours of solving time.
+<img src="docs/cover.svg" alt="Lean Benchmarks" width="100%">
 
-[Explore the interactive leaderboard](https://studer.github.io/lean-benchmarks/) · [Download trial data](docs/trials.csv) · [Read the exact statements](docs/tasks.json) · [Compare research strategies](docs/strategies.csv)
+**How quickly can local models on Apple silicon produce proofs that Lean accepts?**
+
+[Leaderboard](https://studer.github.io/lean-benchmarks/) · [120 trials](docs/trials.csv) · [Statements](docs/tasks.json) · [Rebuild](#rebuild-and-publish) · [Licence and data](#licence-and-data)
+
+</div>
+
+Compare **eight configurations** on an Apple M5 Max with 64 GB of unified memory. Each ran the same three statements with five seeds per statement, for 120 Maki trials and 24.53 hours of solving time.
+
+The [interactive leaderboard](https://studer.github.io/lean-benchmarks/) lets you filter by problem, engine or model. For the harder graph target, start with the separate [strategy comparison](docs/strategies.csv).
 
 ## Results
 
@@ -25,7 +33,7 @@ In strategies.csv, target is the SHA-256 of the exact UTF-8 statement. seven rec
 
 ## Rebuild and publish
 
-Run `python3 build.py` from the repository root. Open docs/index.html directly. There is no build service, tracking, API key or network dependency. For GitHub Pages select the main branch and /docs folder under Settings → Pages. Commit both CSV files and their generated JavaScript together.
+Run `python3 build.py` from the repository root to validate the inputs and regenerate the dashboard tables from the CSVs. Open [docs/index.html](docs/index.html) in a browser. The dashboard works offline with no API key. Commit changed CSVs together with their generated JavaScript. GitHub Pages serves `docs/` on `main`.
 
 ## Two-hour retries
 
@@ -60,3 +68,11 @@ The separate Muse GGUF screen uses the original base seed of 110000 on all three
 The restricted #151 statement, seed 110000, two workers, high effort, 256K context, model-specific drafts, Splash 1.9.3 and Maki 0.8.3 match across the Mistral UD-IQ3_XXS trials. Both started fresh. The operator stopped the repair run at 3,797.551 seconds. The comparison truncates the original run to that same elapsed time. Neither size seven nor eight was verified within either window. The stopped trial is excluded from two-hour rankings. The Muse trials are original baselines only. No operator hints were used. The judge checks size 6 and 7 separately if submitted. Only size 8 solves this target.
 
 Checks count distinct main submissions recorded by the runner. The repair version preserves an editable draft when a new submission fails the input guard. Such rejected submissions can be logged separately, so counts are descriptive. Edit and full calls include repeats, invalid submissions and unsuccessful attempts. Reviews count recorded critic responses. Timings are in seconds. Output counts completed generations by the matched cutoff, including critic work. Automatic recoveries use the original deadline. A restarted run is indicative only. This is a single-seed comparison of the complete update.
+
+## Licence and data
+
+The [BSD 3-Clause licence](LICENSE) covers the original code and documentation. The benchmark data, including the CSVs, generated data tables and task statements, are outside this licence grant. Third-party material remains subject to its original terms.
+
+---
+
+[Théo Studer](https://studer.github.io/) · [All projects](https://studer.github.io/#projects)

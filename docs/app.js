@@ -50,52 +50,35 @@ function showNano(){
 $('quant').oninput=showNano
 showNano()
 $('progress').textContent=(suite.length-12)+' of 24 follow-up trials complete on Splash 1.9.3 with Maki.'
-function showSuite(){
- const rows=[...new Set(suite.map(r=>r.model))].filter(m=>m.toLowerCase().includes($('findNano').value.trim().toLowerCase())).map(m=>{
-  const g=suite.filter(r=>r.model===m),sum=k=>g.reduce((s,r)=>s+r[k],0)
-  const one=n=>{const r=g.find(v=>v.n===n);return !r?null:r.status==='Verified'?r.sec:3600}
-  return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,g.length===3?sum('sec'):null,g.length===3?Math.round(10*sum('tokens')/sum('sec'))/10:null]
- }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
- table('suite',['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
+function checkpointTable(id, data, filter) {
+ function show(){
+  const query=$(filter).value.trim().toLowerCase()
+  const rows=[...new Set(data.map(r=>r.model))].filter(m=>m.toLowerCase().includes(query)).map(m=>{
+   const g=data.filter(r=>r.model===m), sum=k=>g.reduce((s,r)=>s+r[k],0)
+   const one=n=>g.find(r=>r.n===n)?.sec ?? null
+   const total=g.length===3?sum('sec'):null
+   return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,total,total?Math.round(10*sum('tokens')/total)/10:null]
+  }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
+  table(id,['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
+ }
+ $(filter).oninput=show
+ show()
 }
-$('findNano').oninput=showSuite
-showSuite()
+checkpointTable('suite',suite,'findNano')
+checkpointTable('paired193',paired193,'findpaired193')
+checkpointTable('muse193',muse193,'findmuse193')
+checkpointTable('think193',think193,'findthink193')
+$('paired193progress').textContent=paired193.length+' recorded trials'
+$('muse193progress').textContent=muse193.length+' recorded trials'
+$('think193progress').textContent=think193.length+' of 30 trials completed'
 
-function showpaired193(){
- const rows=[...new Set(paired193.map(r=>r.model))].filter(m=>m.toLowerCase().includes($('findpaired193').value.trim().toLowerCase())).map(m=>{
-  const g=paired193.filter(r=>r.model===m),sum=k=>g.reduce((s,r)=>s+r[k],0)
-  const one=n=>{const r=g.find(v=>v.n===n);return !r?null:r.status==='Verified'?r.sec:3600}
-  return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,g.length===3?sum('sec'):null,g.length===3?Math.round(10*sum('tokens')/sum('sec'))/10:null]
- }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
- table('paired193',['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
-}
-$('findpaired193').oninput=showpaired193
-showpaired193()
-$("paired193progress").textContent=paired193.length+" recorded trials"
-
-function showmuse193(){
- const rows=[...new Set(muse193.map(r=>r.model))].filter(m=>m.toLowerCase().includes($('findmuse193').value.trim().toLowerCase())).map(m=>{
-  const g=muse193.filter(r=>r.model===m),sum=k=>g.reduce((s,r)=>s+r[k],0)
-  const one=n=>{const r=g.find(v=>v.n===n);return !r?null:r.status==='Verified'?r.sec:3600}
-  return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,g.length===3?sum('sec'):null,g.length===3?Math.round(10*sum('tokens')/sum('sec'))/10:null]
- }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
- table('muse193',['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
-}
-$('findmuse193').oninput=showmuse193
-showmuse193()
-$("muse193progress").textContent=muse193.length+" recorded trials"
-
-function showthink193(){
- const rows=[...new Set(think193.map(r=>r.model))].filter(m=>m.toLowerCase().includes($('findthink193').value.trim().toLowerCase())).map(m=>{
-  const g=think193.filter(r=>r.model===m),sum=k=>g.reduce((s,r)=>s+r[k],0)
-  const one=n=>{const r=g.find(v=>v.n===n);return !r?null:r.status==='Verified'?r.sec:(n===83?900:3600)}
-  return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,g.length===3?sum('sec'):null,g.length===3?Math.round(10*sum('tokens')/sum('sec'))/10:null]
- }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
- table('think193',['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
-}
-$('findthink193').oninput=showthink193
-showthink193()
-$("think193progress").textContent=think193.length+" of 30 trials completed"
+const families=[...new Set(five.map(r=>r.family))].map(family=>{
+ const runs=five.filter(r=>r.family===family)
+ const sum=(key,n)=>runs.reduce((s,r)=>s+(n==null||r.n===n?r[key]:0),0)
+ return [family,runs.filter(r=>r.status==='Verified').length+'/'+runs.length,sum('sec'),
+  Math.round(10*sum('tokens')/sum('sec'))/10,sum('sec',83),sum('sec',30),sum('sec',1)]
+}).sort((a,b)=>a[2]-b[2])
+table('families',['Family','Verified','Total','Wall tok/s','#83','#30','#1'],families,[2,4,5,6])
 
 function showMagnitude(){
  const rows=mag059.filter(r=>r[0].toLowerCase().includes($('findmag').value.trim().toLowerCase()))
@@ -111,4 +94,4 @@ table('nanodecode',['Requests','Total tok/s','Per request tok/s'],[[1,123.70,123
 table('hybridtable',['Model','Size 8','Elapsed','Size 6','Size 7','Checks','Output tokens','Wall tok/s','Recoveries'],hybridRows,[2,3,4])
 
 table('repairtable',['System','Run status','Size 7','Size 8','Checks','Edits','Full submissions','Wall tok/s','Reviews'],
- repairRows.map(r=>[r[1],r[2],r[5],'Unverified',r[6],r[10],r[11],r[8],r[12]]),[2])
+ repairRows.map(r=>[r.system,r.run_status,r.size7_seconds,r.size8_verified?'Verified':'Unverified',r.checks,r.edit_calls,r.full_calls,r.wall_tok_s,r.critic_reviews]),[2])
