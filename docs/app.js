@@ -1,97 +1,232 @@
-const $=id=>document.getElementById(id)
-const fmt=t=>t==null?'—':[Math.floor(Math.round(t)/60),String(Math.round(t)%60).padStart(2,'0')].join(':')
-function table(id,heads,rows,times){
- const el=$(id)
- el.replaceChildren()
- const h=el.createTHead().insertRow(), body=el.createTBody()
- function draw(){
-  body.replaceChildren()
-  rows.forEach(row=>{
-   const tr=body.insertRow()
-   row.forEach((x,i)=>tr.insertCell().textContent=times.includes(i)?fmt(x):x)
-  })
- }
- heads.forEach((name,i)=>{
-  const th=document.createElement('th'), b=document.createElement('button')
-  b.textContent=name
-  b.onclick=()=>{
-   const asc=th.getAttribute('aria-sort')!=='ascending'
-   for(const t of h.cells){t.removeAttribute('aria-sort');t.firstChild.textContent=heads[t.cellIndex]}
-   th.setAttribute('aria-sort',asc?'ascending':'descending')
-   b.textContent+=asc?' ↑':' ↓'
-   rows.sort((a,c)=>a[i]==null?Number(c[i]!=null):c[i]==null?-1:(asc?1:-1)*(typeof a[i]==='number'?a[i]-c[i]:String(a[i]).localeCompare(String(c[i]),'en',{numeric:true})))
-   draw()
+'use strict';
+const el = id => document.getElementById(id);
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const fmt = n => n == null ? '—' : n.toLocaleString('en-US');
+const speed = g => g.speed?.toFixed(1) ?? '—';
+function time(s) {
+  if (s == null) return '—';
+  const n = Math.round(s);
+  const h = Math.floor(n / 3600);
+  const m = Math.floor(n / 60) % 60;
+  return (h ? h + 'h ' : '') + (h || m ? m + 'm ' : '') + n % 60 + 's';
+}
+
+for (const s of studies) el('study').add(new Option(s.label, s.id));
+for (const engine of [...new Set(catalogue.map(g => g.engine))].sort()) el('engine').add(new Option(engine));
+el('files').innerHTML = [...new Set(studies.flatMap(s => s.files))]
+  .map(f => `<a href="${f}.csv" download>${f}.csv ↓</a>`).join('');
+
+const selected = new Set();
+const fields = ['query','study','engine','problem','sort'];
+const filters = () => Object.fromEntries(fields.map(key => [key, el(key).value]));
+const descending = key => ['speed','rate'].includes(key);
+let visible, reverse;
+function render() {
+  const state = filters();
+  visible = results({...state,reverse});
+  const ids = new Set(visible.map(g => g.experiment.id));
+  const single = ids.size === 1 ? visible[0].experiment : null;
+  el('count').textContent = visible.length + (visible.length === 1 ? ' setup' : ' setups') +
+    ' · ' + ids.size + (ids.size === 1 ? ' experiment' : ' experiments');
+  el('context').textContent = single ? single.note :
+    state.sort === 'default' ? 'Grouped by experiment. Select 2–4 setups to compare, or open a name for individual trials.' :
+    'Budgets and trial counts vary. Filter by experiment before interpreting differences.';
+  if (single?.id === 'main' && state.sort !== 'default') {
+    el('context').textContent = 'Five seeds per problem. Timeouts cost the full hour. Median includes verified proofs only.';
   }
-  h.append(th);th.append(b)
- })
- draw()
+  el('empty').hidden = !!visible.length;
+  el('export').disabled = !visible.length;
+  const max = Math.max(...visible.map(g => g.total));
+  el('rows').innerHTML = visible.map(g => {
+    const r = g.runs[0];
+    const note = r.n === 151 ? `Size 7 · ${time(r.seven)}` :
+      g.experiment.id === 'magnitude' ? g.runs.map(t => '#' + t.n).join(', ') : '';
+    const label = esc(g.model);
+    return `<tr>
+      <td><label><input type="checkbox" value="${g.id}" aria-label="Select ${label} (${g.experiment.label})"></label></td>
+      <td><button class="name" data-open="${g.id}">${label}</button><small>${esc(g.engine)}</small></td>
+      <td>${g.experiment.label}<small>${g.experiment.budget}</small></td>
+      <td class="${g.rate === 1 ? 'pass' : 'warn'}">${g.verified}${note ? `<small>${note}</small>` : ''}</td>
+      <td>${time(g.total)}${g.total ? `<div class="track"><i style="width:${100*g.total/max}%"></i></div>` : ''}</td>
+      <td>${time(g.median)}</td><td>${speed(g)}</td>
+      <td><button class="more" data-open="${g.id}" aria-label="Trials for ${label}">›</button></td>
+    </tr>`;
+  }).join('');
+  for (const btn of document.querySelectorAll('[data-sort]')) {
+    const active = btn.dataset.sort === state.sort;
+    btn.parentNode.setAttribute('aria-sort',active ? state.sort === 'default' ? 'other' : reverse ? 'descending' : 'ascending' : 'none');
+  }
+  syncSelection();
+  const params = new URLSearchParams();
+  for (const key of fields) if (state[key] && state[key] !== 'default') params.set(key,state[key]);
+  if (reverse !== descending(state.sort)) params.set('flip','1');
+  if (location.protocol !== 'file:') history.replaceState(null,'',location.pathname + (params.size ? '?' + params : '') + location.hash);
 }
-for(const e of new Set(trials.map(t=>t.engine)))$('engine').add(new Option(e,e))
-function render(){
- const selected=trials.filter(t=>(!$('problem').value||t.n==$('problem').value)&&(!$('engine').value||t.engine==$('engine').value)&&t.model.toLowerCase().includes($('model').value.trim().toLowerCase()))
- const wins=t=>t.status==='Verified'
- $('summary').textContent=selected.filter(wins).length+' verified / '+selected.length+' trials'
- const rows=Array.from(new Set(selected.map(t=>t.model)),m=>{
-  const g=selected.filter(t=>t.model===m),t=g[0],sum=k=>g.reduce((s,x)=>s+x[k],0)
-  const a=g.filter(wins).map(x=>x.sec).sort((x,y)=>x-y),n=a.length
-  return [m,t.engine,n+'/'+g.length,t.effort,t.cc,n?(a[(n-1)>>1]+a[n>>1])/2:null,sum('sec'),Math.round(sum('tokens')/sum('sec')*10)/10]
- }).sort((a,b)=>parseInt(b[2])-parseInt(a[2])||a[6]-b[6])
- table('board',['Model','Engine','Verified','Effort','Workers','Median','Total','Wall tok/s'],rows,[5,6])
- table('detail',['Model','Problem','Result','Seed','Time','Output','Checks'],selected.map(t=>[t.model,t.n,t.status,t.seed,t.sec,t.tokens,t.checks]),[4])
+function syncSelection() {
+  for (const box of el('rows').querySelectorAll('input')) {
+    box.checked = selected.has(box.value);
+    box.disabled = !box.checked && selected.size >= 4;
+    box.closest('tr').classList.toggle('checked',box.checked);
+  }
+  el('number').textContent = selected.size;
+  el('compare').disabled = selected.size < 2;
+  el('selection').hidden = !selected.size;
+  el('selection').querySelector('span').textContent = selected.size === 1 ? 'Select another setup to compare' :
+    `${selected.size} of 4 selected${selected.size === 4 ? ' · limit reached' : ''}`;
 }
-for(const id of ['problem','engine','model'])$(id).oninput=render
-$('reset').onclick=()=>{for(const id of ['problem','engine','model'])$(id).value='';render()}
-render()
-table('arms',['Strategy','Budget','Size 8','Size 7','Elapsed','Wall tok/s','Checks'],strategies.map(x=>[x.arm,x.budget,x.verified?'Verified':'Unsolved',x.seven,x.seconds,x.tok_s,x.checks]),[3,4])
-function showNano(){
- const rows=nano.filter(r=>r.model.toLowerCase().includes($('quant').value.trim().toLowerCase()))
- table('nanoTable',['Checkpoint','Result','Time','Wall tok/s','Checks','Tool test','Template marker'],rows.map(r=>[r.model,r.status,r.sec,r.sec?Math.round(10*r.tokens/r.sec)/10:null,r.checks,r.tool?'Pass':'—',r.marker==null?'—':r.marker?'Kept':'Dropped']),[2])
+el('rows').onchange = e => {
+  const box = e.target;
+  if (box.checked) selected.add(box.value);
+  else selected.delete(box.value);
+  syncSelection();
+};
+el('clear').onclick = () => { selected.clear(); syncSelection(); };
+el('filters').onsubmit = e => e.preventDefault();
+el('filters').oninput = e => {
+  if (e.target.id === 'sort') reverse = descending(e.target.value);
+  if (e.target.id === 'problem') {
+    for (const g of catalogue) if (selected.has(g.id) && !summarize(g,e.target.value)) selected.delete(g.id);
+  }
+  render();
+};
+el('reset').onclick = el('again').onclick = () => {
+  el('filters').reset();
+  reverse = false;
+  selected.clear();
+  render();
+};
+for (const button of document.querySelectorAll('[data-sort]')) {
+  button.onclick = () => {
+    const key = button.dataset.sort;
+    reverse = el('sort').value === key && key !== 'default' ? !reverse : descending(key);
+    el('sort').value = key;
+    render();
+  };
 }
-$('quant').oninput=showNano
-showNano()
-$('progress').textContent=(suite.length-12)+' of 24 follow-up trials complete on Splash 1.9.3 with Maki.'
-function checkpointTable(id, data, filter) {
- function show(){
-  const query=$(filter).value.trim().toLowerCase()
-  const rows=[...new Set(data.map(r=>r.model))].filter(m=>m.toLowerCase().includes(query)).map(m=>{
-   const g=data.filter(r=>r.model===m), sum=k=>g.reduce((s,r)=>s+r[k],0)
-   const one=n=>g.find(r=>r.n===n)?.sec ?? null
-   const total=g.length===3?sum('sec'):null
-   return [m,one(83),one(30),one(1),g.filter(r=>r.status==='Verified').length+'/'+g.length,total,total?Math.round(10*sum('tokens')/total)/10:null]
-  }).sort((a,b)=>(a[5]==null)-(b[5]==null)||parseInt(b[4])-parseInt(a[4])||a[5]-b[5])
-  table(id,['Checkpoint','#83','#30','#1','Verified','Total','Wall tok/s'],rows,[1,2,3,5])
- }
- $(filter).oninput=show
- show()
+
+function table(head, body, best = new Map()) {
+  return `<div class="scroll" tabindex="0"><table><thead><tr>${head.map(x => `<th>${esc(x)}</th>`).join('')}</tr></thead>
+    <tbody>${body.map(row => '<tr>' + row.map((x,i) => i ? `<td${best.get(row) === i ? ' class="best"' : ''}>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('') + '</tr>').join('')}</tbody></table></div>`;
 }
-checkpointTable('suite',suite,'findNano')
-checkpointTable('paired193',paired193,'findpaired193')
-checkpointTable('muse193',muse193,'findmuse193')
-checkpointTable('think193',think193,'findthink193')
-$('paired193progress').textContent=paired193.length+' recorded trials'
-$('muse193progress').textContent=muse193.length+' recorded trials'
-$('think193progress').textContent=think193.length+' of 30 trials completed'
-
-const families=[...new Set(five.map(r=>r.family))].map(family=>{
- const runs=five.filter(r=>r.family===family)
- const sum=(key,n)=>runs.reduce((s,r)=>s+(n==null||r.n===n?r[key]:0),0)
- return [family,runs.filter(r=>r.status==='Verified').length+'/'+runs.length,sum('sec'),
-  Math.round(10*sum('tokens')/sum('sec'))/10,sum('sec',83),sum('sec',30),sum('sec',1)]
-}).sort((a,b)=>a[2]-b[2])
-table('families',['Family','Verified','Total','Wall tok/s','#83','#30','#1'],families,[2,4,5,6])
-
-function showMagnitude(){
- const rows=mag059.filter(r=>r[0].toLowerCase().includes($('findmag').value.trim().toLowerCase()))
- table('magtable',['Checkpoint','Erdős #','Result','Time','Tokens','Checks','Wall tok/s'],rows,[3])
+function comparison(groups) {
+  const same = groups.every(g => g.experiment.id === groups[0].experiment.id);
+  const keys = g => g.runs.map(r => `#${r.n} · ${r.seed ?? '—'}`);
+  const all = [...new Set(groups.flatMap(keys))].sort((a,b) => a.localeCompare(b,'en',{numeric:true}));
+  const matched = same && groups.every(g => g.runs.length === all.length && g.rate != null);
+  const labels = groups.map(g => g.model + (same ? '' : ' · ' + g.experiment.label));
+  const rows = [];
+  const best = new Map();
+  const metric = (label,fn) => rows.push([label,...groups.map(fn)]);
+  function timing(label, attempts) {
+    const times = attempts.map(runs => runs.reduce((sum,r) => sum + r.sec,0));
+    const row = [label, ...times.map(time)];
+    if (attempts.every(runs => runs.every(r => r.status === 'Verified'))) {
+      const min = Math.min(...times.map(Math.round));
+      if (times.filter(t => Math.round(t) === min).length === 1) {
+        best.set(row,1 + times.findIndex(t => Math.round(t) === min));
+      }
+    }
+    rows.push(row);
+  }
+  metric('Engine',g => g.engine);
+  metric('Budget',g => g.experiment.budget);
+  metric('Verified',g => g.verified);
+  if (matched) timing('Total time',groups.map(g => g.runs));
+  else metric('Total time',g => time(g.total));
+  metric('Median verified',g => time(g.median));
+  metric('Wall tok/s',speed);
+  metric('Output tokens',g => fmt(g.tokens));
+  metric('Lean checks',g => fmt(g.checks));
+  if (groups.some(g => g.runs[0].n === 151)) {
+    metric('Size 7',g => time(g.runs[0].seven));
+    metric('Restarts',g => fmt(g.runs[0].recoveries));
+  }
+  if (groups.some(g => g.runs[0].system)) {
+    metric('Edit calls',g => fmt(g.runs[0].edit_calls));
+    metric('Full calls',g => fmt(g.runs[0].full_calls));
+    metric('Critic reviews',g => fmt(g.runs[0].critic_reviews));
+  }
+  if (matched) {
+    const problems = new Set(groups[0].runs.map(r => r.n));
+    const seeds = new Set(groups[0].runs.map(r => r.seed));
+    if (problems.size > 1 && seeds.size > 1) {
+      for (const n of [...problems].sort((a,b) => a-b)) {
+        timing('#' + n + ' total',groups.map(g => g.runs.filter(r => r.n === n)));
+      }
+      for (const seed of [...seeds].sort()) {
+        timing('Seed ' + seed,groups.map(g => g.runs.filter(r => r.seed === seed)));
+      }
+    }
+  }
+  for (const key of all) metric(key,g => {
+    const r = g.runs[keys(g).indexOf(key)];
+    return !r ? '—' : r.status === 'Verified' ? time(r.sec) : r.status + (r.sec ? ' · ' + time(r.sec) : '');
+  });
+  return (matched ? `<p>${groups[0].experiment.note}</p>` :
+    '<p class="warn">These setups have different experiments, coverage or incomplete runs. Compare matching tasks and budgets. A dash means no measurement.</p>') +
+    (best.size ? '<p>Green marks the shortest total when every attempt was verified.</p>' : '') +
+    table(['Metric / task · seed', ...labels],rows,best);
 }
-$('findmag').oninput=showMagnitude
-showMagnitude()
-$('magprogress').textContent=mag059.filter(r=>r[1]===83).length+' of 3 checkpoints tested on #83. The earlier EQ4 result for #30 is shown separately. The interrupted #1 trial is excluded.'
+function details(g) {
+  const r = g.runs[0];
+  const data = g.runs.slice().sort((a,b) => a.n-b.n || a.seed-b.seed).map(t =>
+    ['#'+t.n, t.seed ?? '—', t.status, time(t.sec), fmt(t.tokens), fmt(t.checks)]);
+  const info = [g.experiment.label, g.engine];
+  if (r.cc) info.push(`${r.cc} worker${r.cc === 1 ? '' : 's'}`, r.effort + ' effort', fmt(r.limit) + ' token limit');
+  if (r.n === 151) info.push('Size 6 ' + time(r.six), 'Size 7 ' + time(r.seven));
+  if (g.speed != null) info.push(speed(g) + ' wall tok/s', 'Median ' + time(g.median));
+  if (r.recoveries != null) info.push(r.recoveries + ' restarts');
+  if (r.charged != null) info.push(fmt(r.charged) + ' charged tokens',fmt(r.uncertain)+' uncertain');
+  if (r.system) info.push(r.edit_calls + ' edits',r.full_calls + ' full calls', r.critic_reviews + ' reviews');
+  const probe = g.runs.find(t => t.tool != null);
+  if (probe) info.push('#83 tool ' + (probe.tool?'passed':'failed'), 'marker ' + (probe.marker?'present':'absent'),
+    probe.history_reasoning + ' reasoning fields', probe.history_tools + ' tool results');
+  return `<p>${esc(info.join(' · '))}</p><p>${g.experiment.note}</p>` +
+    table(['Problem','Seed','Outcome','Time','Tokens','Checks'],data) +
+    `<p>${g.experiment.files.map(f => `<a href="${f}.csv" download>${f}.csv ↓</a>`).join(' · ')}</p>`;
+}
+function show(title,html) {
+  el('viewTitle').textContent = title;
+  el('content').innerHTML = html;
+  el('viewer').showModal();
+  el('viewer').scrollTop = 0;
+}
+el('compare').onclick = () => {
+  const groups = [...selected].map(id => summarize(catalogue.find(g => g.id === id),el('problem').value));
+  show('Compare setups',comparison(groups));
+};
+el('rows').onclick = e => {
+  const g = visible.find(item => item.id === e.target.dataset.open);
+  if (g) show(g.model,details(g));
+};
+el('close').onclick = () => el('viewer').close();
+el('export').onclick = () => {
+  const rows = [['Model','Engine','Experiment','Budget','Problems','Verified','Total seconds','Median seconds','Wall tok/s','Output tokens','Checks','Size 7 seconds']];
+  for (const g of visible) rows.push([g.model,g.engine,g.experiment.label,g.experiment.budget,
+    [...new Set(g.runs.map(r => r.n))].join(' '),g.verified,g.total,g.median,g.speed,g.tokens,g.checks,g.runs[0].seven]);
+  const csv = rows.map(row => row.map(x => '"' + String(x ?? '').replaceAll('"','""') + '"').join(',')).join('\r\n');
+  const link = document.createElement('a');
+  link.download = 'lean-results.csv';
+  link.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
 
-table('pitable',['Agent','Erdős #','Result','Time','Tokens','Checks','Wall tok/s'],agentTrials,[3])
-table('nanodecode',['Requests','Total tok/s','Per request tok/s'],[[1,123.70,123.70],[2,167.90,83.95],[8,222.24,27.78]],[])
-
-table('hybridtable',['Model','Size 8','Elapsed','Size 6','Size 7','Checks','Output tokens','Wall tok/s','Recoveries'],hybridRows,[2,3,4])
-
-table('repairtable',['System','Run status','Size 7','Size 8','Checks','Edits','Full submissions','Wall tok/s','Reviews'],
- repairRows.map(r=>[r.system,r.run_status,r.size7_seconds,r.size8_verified?'Verified':'Unverified',r.checks,r.edit_calls,r.full_calls,r.wall_tok_s,r.critic_reviews]),[2])
+// Preserve published links into the old long-form report.
+const hash = location.hash.slice(1);
+if (['nanoattention','sources'].includes(hash)) el(hash).open = true;
+const legacy = {nano:'nano-suite','same-seeds':'matched',hybridtable:'hybrid151'};
+const target = legacy[hash] || hash;
+const params = new URLSearchParams(location.search);
+if (studies.some(s => s.id === target)) {
+  el('study').value = target;
+  if (hash === 'nano') el('problem').value = '83';
+  if (location.protocol !== 'file:') history.replaceState(null,'',location.pathname + '#results');
+  el('results').scrollIntoView();
+}
+for (const key of fields) {
+  const field = el(key);
+  if (params.has(key) && (!field.options || [...field.options].some(o => o.value === params.get(key)))) field.value = params.get(key);
+}
+reverse = descending(el('sort').value) !== params.has('flip');
+render();

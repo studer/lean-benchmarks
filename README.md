@@ -10,7 +10,9 @@
 
 Compare **eight configurations** on an Apple M5 Max with 64 GB of unified memory. Each ran the same three statements with five seeds per statement, for 120 Maki trials and 24.53 hours of solving time.
 
-The [interactive leaderboard](https://studer.github.io/lean-benchmarks/) lets you filter by problem, engine or model. For the harder graph target, start with the separate [strategy comparison](docs/strategies.csv).
+[Search all experiments](https://studer.github.io/lean-benchmarks/) or jump to the [main benchmark](https://studer.github.io/lean-benchmarks/?study=main), [three finalists on shared seeds](https://studer.github.io/lean-benchmarks/?study=matched) or [restricted graph tests](https://studer.github.io/lean-benchmarks/?problem=151). Select two to four setups and choose **Compare** for a breakdown by problem and seed. Open a model name for individual trials. The CSV button exports the current view.
+
+Some experiments reuse trials. The shared-seed view combines the paired finalists with the four corresponding Muse seeds from five.csv. The Nano screen adds probe details to the existing #83 attempts. Compare within an experiment to keep time budgets and task coverage consistent.
 
 ## Results
 
@@ -27,13 +29,13 @@ The repeated runs all have a one-hour ceiling. For each problem, each configurat
 
 ## Files and units
 
-In trials.csv, n is the problem, rep the repeat number, seed the base seed, cc the worker count and limit the generation limit per request. sec is solve time in seconds. tokens counts completed output, api sums request durations across workers, requests counts requests and checks counts Lean submissions. Aggregate wall tok/s divides total tokens by total sec. Summed request time can exceed elapsed time. The website rounds times to the nearest second and shows minutes and seconds.
+In trials.csv, n is the problem, rep the repeat number, seed the base seed, cc the worker count and limit the generation limit per request. sec is solve time in seconds. tokens counts completed output, api sums request durations across workers, requests counts requests and checks counts Lean submissions. Aggregate wall tok/s divides total tokens by total sec. Summed request time can exceed elapsed time. The website rounds times to the nearest second and shows hours, minutes and seconds.
 
 In strategies.csv, target is the SHA-256 of the exact UTF-8 statement. seven records the first size-7 milestone in seconds when present. output excludes unfinished streams. charged can include uncertain reservations for aborted calls. A cancelled call charged the entire 8,192-token reservation in the hybrid 300k run, although the engine reported 12 generated on that stream. All three size-7 successes in that round fell within the common completed-output cutoff of 291,808.
 
 ## Rebuild and publish
 
-Run `python3 build.py` from the repository root to validate the inputs and regenerate the dashboard tables from the CSVs. Open [docs/index.html](docs/index.html) in a browser. The dashboard works offline with no API key. Commit changed CSVs together with their generated JavaScript. GitHub Pages serves `docs/` on `main`.
+Run `python3 build.py` from the repository root to validate the inputs and regenerate the dashboard tables from the CSVs. Run `node test-results.js` to check grouping, filtering and comparison totals. Open [docs/index.html](docs/index.html) in a browser. The dashboard works offline with no API key. Commit changed CSVs together with their generated JavaScript. GitHub Pages serves `docs/` on `main`.
 
 ## Two-hour retries
 

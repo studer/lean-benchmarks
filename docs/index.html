@@ -1,31 +1,105 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lean benchmarks · Local proof search</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#162e30;font:16px/1.5 system-ui}main{max-width:1180px;margin:auto;padding:5vw 4vw}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #bbc7bf;padding-bottom:1em}b,small{letter-spacing:.10em;font:600 13px monospace;text-transform:uppercase}a{color:#006552}h1{font:normal clamp(42px,6vw,78px)/1.03 Georgia;margin:.65em 0 .3em;letter-spacing:-.04em}p{max-width:74ch}section{margin-top:38px}label{display:inline-grid;gap:4px;margin:0 10px 12px 0;font-size:13px}select,input,button{font:inherit;color:inherit;background:white;padding:10px;border:1px solid #a6b6b1;border-radius:5px}button{cursor:pointer}button:hover,button:focus-visible{background:#d1f2df}div{overflow:auto;border-radius:6px;margin:12px 0 22px;background:white}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;border-bottom:1px solid #e5eae6;padding:14px 10px}th{background:#163735;color:white;padding:0}th button{border:0;background:none;width:100%;text-align:inherit;padding:14px 10px}th button:hover,th button:focus-visible{color:#14302c}td:first-child,th:first-child{text-align:left;padding-left:14px}tbody tr:hover{background:#f4faf6}td:nth-child(3){color:#006552;font-weight:650}summary{cursor:pointer;font-weight:600}h2{font:normal 32px Georgia;margin:0}output{display:block;font-weight:600;color:#006552}
-</style>
-<main><header><b>∃ &nbsp; Lean benchmarks · <a href="https://github.com/studer/lean-benchmarks">@studer</a></b><a href="trials.csv" download>Download CSV ↓</a></header>
-<h1>How fast can a Mac<br>find a verified proof?</h1>
-<p>Eight local configurations. Three fixed Lean statements. Five seeds each. On an Apple M5 Max with 64 GB, six configurations passed all 15 trials. The fastest of those six finished in 2h 18m 41s.</p>
-<section><label>Problem<select id="problem"><option value="">All three</option><option>1</option><option>30</option><option>83</option></select></label>
-<label>Engine<select id="engine"><option value="">All engines</option></select></label><label>Model<input id="model" type="search" placeholder="Filter by name"></label><button id="reset">Reset</button>
-<output id="summary" aria-live="polite"></output><div><table id="board"></table></div>
-<p>Ranked by verified proofs, then total time. Timeouts count for the full hour. Median includes successful trials only. Wall tok/s combines workers and includes time spent on tools. Select a heading to sort.</p>
-<details><summary>Explore individual trials</summary><div><table id="detail"></table></div></details></section>
-<section id="hybrid151"><h2>Hybrid 2.1 · three models on the same graph problem</h2><p>Restricted Erdős #151 case. For every triangle-free graph on 28 vertices with degrees 6 or 7 and an even count of at least 12 vertices of degree 7, find an independent set of eight. Only a Lean-verified proof of size eight solves the target. Sizes six and seven are optional milestones. A dash means no separate proof was recorded.</p><p>One fresh two-hour trial per model with Splash 1.9.3, Maki 0.8.3, high effort and seed 110000. Times are minutes and seconds. Wall tok/s includes verification time and counts completed generations across workers. Recoveries count automatic restarts within the same time limit. A restarted trial is indicative only. Only finished trials appear.</p><div><table id="hybridtable"></table></div><a href="hybrid151.csv">Download Hybrid 2.1 results ↓</a>
-<h3>Mistral with guided repairs · matched first 63m 18s</h3>
-<p>We stopped the repeat early. Neither version verified size seven or eight in the first 3,797.551 seconds. The original run continued to its two-hour limit above. The repeat is excluded from full-run rankings.</p>
-<div><table id="repairtable"></table></div>
-<p>Maki used 26 targeted edits, up from zero. It submitted fewer distinct main attempts. The repair update changes how rejected drafts are handled, so check counts alone cannot establish mathematical progress. Both windows had zero restarts.</p>
-<a href="hybrid151-comparison.csv">Matched data ↓</a> · <a href="https://github.com/studer/maths-lab/commit/60db7027fc787c66681e1713fa5597619d9f5ad1">Repair code</a></section>
-<section><h2>What changed on a harder target?</h2>
-<p>For a restricted case related to Erdős #151, the goal is an independent set of eight vertices. Size seven is an intermediate result. Each row is a single attempt with Muse EfficientThink Q4 on Splash 1.9.2. The two budgets are separate experiments.</p>
-<div><table id="arms"></table></div><a href="strategies.csv">Download strategy results ↓</a></section>
-<section id="matched"><h2>Mistral finalist vs EfficientThink Q4</h2><p>Both setups verified 12/12. EfficientThink Q4 took 1h 47m 24s overall, versus 2h 01m 59s for Unsloth Nano UD-IQ3_XXS. EfficientThink won three of four suites. One slower Nano run on #30 accounts for more than the entire time gap. Rows below use fresh seeds and exclude the selection round.</p><p id="paired193progress"></p><p>High effort with two Maki workers on Splash 1.9.3. Compare the same seeds and tasks. Times include the full cap on timeout. #83 gets 15 minutes, #30 and #1 get 60 minutes each.</p><label>Filter<input type="search" id="findpaired193"></label><div><table id="paired193"></table></div><a href="matched.csv">Download results ↓</a></section><section id="muse-suite"><h2>Muse Glimmer 1.5</h2><p id="muse193progress"></p><p>High effort with two Maki workers on Splash 1.9.3. Compare the same seeds and tasks. Times include the full cap on timeout. #83 gets 15 minutes, #30 and #1 get 60 minutes each.</p><label>Filter<input type="search" id="findmuse193"></label><div><table id="muse193"></table></div><a href="muse-suite.csv">Download results ↓</a></section><section id="pi-comparison"><h2>Pi + pi-lean4 vs Maki</h2><p>Muse UD-IQ3_XXS on Splash 1.9.3 with DFlash2, high effort, two workers and seed 110000. Saved Maki 0.8.3 trials and fresh Pi 1.12.0 trials with pi-lean4 0.1.2. Each uses the same independent Lean judge. The limit is 15 minutes for #83 and 60 minutes for #30 and #1. Only finished trials appear.</p><div><table id="pitable"></table></div><a href="pi.csv">Download trial results ↓</a></section><section id="nanoattention"><h2>NanoAttention · short decode test</h2><p>NanoAttention 0.3.93 with Meta Muse Glimmer 1.5 INT4 and its assistant. Three repeats, 13 input tokens and 256 generated tokens per request. Engine-reported throughput excludes proof checking and is separate from the Lean benchmark.</p><div><table id="nanodecode"></table></div></section><section id="magnitude"><h2>Muse Glimmer 1.5 · Magnitude 0.3.59</h2><p id="magprogress"></p><p>Two Maki workers, high effort, seed 110000. The same 15-minute limit for #83 and 60-minute limit for #30 and #1 apply. Wall tok/s counts completed responses across both workers divided by elapsed solving time. Loading and tool checks are excluded. Magnitude caps responses at 32,768 tokens, compared with up to 65,536 on Splash. Weights and engines differ.</p><label>Filter checkpoints<input type="search" id="findmag"></label><div><table id="magtable"></table></div><a href="magnitude.csv">Download trial results ↓</a></section><section id="thinkingless"><h2>Muse Thinkingless · 2 to 4 bits</h2><p id="think193progress"></p><p>Ash-Eriga’s modified Muse Glimmer 1.5 on Splash 1.9.3 with DFlash2, Maki 0.8.3, two workers and high effort. Seed 110000. #83 gets 15 minutes, #30 and #1 get 60 minutes each. Times show minutes and seconds. A timeout counts for the full budget. Total and wall tok/s appear once all three trials finish.</p><label>Filter checkpoints<input type="search" id="findthink193"></label><div><table id="think193"></table></div><a href="thinkingless.csv">Download trial results ↓</a></section><section id="five"><h2>UD-IQ3_XXS · five seeds</h2><p>Unsloth Muse Glimmer 1.5 vs NemoChonk Nano on Splash 1.9.3. Only matching problem and seed pairs count here. The initial seed 110000 helped select the finalists. Each trial allows 15 minutes on #83 and an hour each on #30 and #1. Times in minutes and seconds.</p><div class="panel"><table id="families"></table></div><a href="five.csv">Download seed results ↓</a></section><section id="same-seeds"><h2>Three models · shared seeds</h2><p>Completed suites only. Each column represents all three problems on one fresh seed. Wall tok/s includes both workers and time spent checking proofs.</p><div class="panel"><table><thead><tr><th>Model</th><th>Verified</th><th>220000</th><th>330000</th><th>440000</th><th>550000</th><th>Total</th><th>Wall tok/s</th><th>Output</th></tr></thead><tbody><tr><td>Mistral UD-IQ3_XXS</td><td>12/12</td><td>25:13</td><td>43:38</td><td>29:14</td><td>23:53</td><td>121:59</td><td>267.7</td><td>1,959,533</td></tr><tr><td>EfficientThink Q4</td><td>12/12</td><td>23:10</td><td>24:34</td><td>36:57</td><td>22:43</td><td>107:24</td><td>205.5</td><td>1,323,953</td></tr><tr><td>Muse UD-IQ3_XXS</td><td>12/12</td><td>28:16</td><td>28:47</td><td>24:01</td><td>22:45</td><td>103:49</td><td>228.9</td><td>1,425,991</td></tr></tbody></table></div></section><section id="nano-suite"><h2>Mistral 5 Nano · three Lean targets</h2>
-<p id="progress"></p><p>One seed per checkpoint. The #83 screen allowed 15 minutes. Each follow-up allows 60 minutes, stopping on verified success. Times are minutes and seconds. A timeout counts as 60 minutes. Totals and combined wall tok/s appear after all three trials finish.</p>
-<label>Find a checkpoint<input id="findNano" type="search" placeholder="Publisher or quantisation"></label>
-<div><table id="suite"></table></div><a href="nano-suite.csv">Download individual results ↓</a></section>
-<section id="nano"><h2>Mistral 5 Nano on Splash 1.9.3</h2>
-<p>One screening run per checkpoint on Erdős #83. Each gets 15 minutes, two Maki workers and high effort. A blocked checkpoint never entered the scored comparison. Times exclude model preparation and the tool test. Wall tok/s combines both workers.</p>
-<label>Filter checkpoints<input id="quant" type="search" placeholder="Publisher or quantisation"></label>
-<div><table id="nanoTable"></table></div><a href="nano.csv">Download screening results ↓</a></section>
-<section><h2>How to read this</h2><p>These runs compare complete setups. Effort, concurrent workers, model and engine can all change together. The three tasks are fixed formal statements inspired by Erdős problems. A successful replay certifies that statement only. It does not establish that an open conjecture has been resolved.</p></section>
-<p><a href="https://github.com/studer/maths-lab">Maths Lab framework</a> · <a href="tasks.json">Read the four statements</a> · <a href="https://github.com/studer/lean-benchmarks">Methods and data on GitHub</a></p></main><script src="trials.js"></script><script src="strategies.js"></script><script src="nano.js"></script><script src="suite.js"></script><script src="matched.js"></script><script src="muse-suite.js"></script><script src="think193.js"></script><script src="magnitude.js"></script><script src="pi.js"></script><script src="hybrid151.js"></script><script src="hybrid151-comparison.js"></script><script src="five.js"></script><script src="app.js"></script></html>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Lean Benchmarks — Théo Studer</title>
+  <meta name="description" content="Search and compare local AI proof attempts on Apple silicon by model, engine, Lean statement and seed. Inspect individual trials and download results.">
+  <link rel="icon" href="swiss.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <a class="home" href="https://studer.github.io/"><img src="swiss.svg" alt="" width="21" height="21">Théo Studer</a>
+    <nav aria-label="Resources">
+      <a href="#methods">Methods</a>
+      <a href="https://github.com/studer/lean-benchmarks">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Lean <span>Benchmarks</span></h1>
+        <p>How fast can local AI models find a proof that Lean accepts?</p>
+        <small>Apple M5 Max &nbsp; · &nbsp; 64 GB unified memory</small>
+      </div>
+    </section>
+    <section id="results" aria-labelledby="heading">
+      <div class="bar">
+        <h2 id="heading">Results</h2>
+        <span id="count" role="status"></span>
+        <button id="export" type="button"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>CSV</button>
+        <button id="compare" class="primary" disabled>Compare <span id="number">0</span></button>
+      </div>
+      <form role="search" id="filters">
+        <label class="search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 5 5"/></svg>
+          <input type="search" id="query" aria-label="Search results" placeholder="Search models, engines, tests…" autocomplete="off">
+        </label>
+        <select id="study" aria-label="Experiment"><option value="">All experiments</option></select>
+        <select id="problem" aria-label="Problem">
+          <option value="">All problems</option>
+          <option value="1">Erdős #1</option><option value="30">Erdős #30</option>
+          <option value="83">Erdős #83</option><option value="151">#151 restricted</option>
+        </select>
+        <select id="engine" aria-label="Engine"><option value="">All engines</option></select>
+        <select id="sort" aria-label="Sort results">
+          <option value="default">By experiment</option><option value="model">Model A–Z</option>
+          <option value="rate">Highest success rate</option><option value="total">Lowest total time</option>
+          <option value="median">Lowest median</option><option value="speed">Most tokens/s</option>
+        </select>
+      </form>
+      <div class="hint"><p id="context"></p><button id="reset">Reset</button></div>
+      <div id="selection" hidden><span></span><button id="clear">Clear selection</button></div>
+      <noscript>Enable JavaScript for search and comparison, or <a href="trials.csv">download the main results</a>.</noscript>
+      <table id="board" aria-label="Benchmark results">
+        <thead><tr>
+          <th><span class="sr">Select</span></th>
+          <th><button data-sort="model">Configuration</button></th>
+          <th><button data-sort="default">Experiment</button></th>
+          <th><button data-sort="rate">Verified</button></th>
+          <th><button data-sort="total">Total time</button></th>
+          <th><button data-sort="median">Median</button></th>
+          <th><button data-sort="speed">Tok/s</button></th>
+          <th><span class="sr">Details</span></th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No matching configurations. <button id="again">Clear filters</button></p>
+    </section>
+    <section id="methods" aria-labelledby="guide">
+      <h2 id="guide">Methods &amp; data</h2>
+      <details open><summary>How to compare results</summary>
+        <p>Choose one experiment for a fair comparison. Tick two to four configurations to compare their results by problem and seed. Select a name to inspect every attempt. Some experiments reuse trials, so adding their counts would double-count results.</p>
+        <p>The main benchmark uses five seeds for each of three statements. Lean verified 118 of 120 trials. Within this experiment, more proofs come first, then shorter total time. Timeouts cost the full hour. Median time uses verified trials only. Wall tok/s divides completed output tokens by elapsed time, including tools and checks.</p>
+        <p>Each row represents a complete setup. Models, engines, effort and worker counts can vary together. Passing a fixed statement does not resolve an open conjecture. For restricted #151, only an independent set of eight solves the task. Size seven is a milestone.</p>
+        <p><a href="tasks.json">Four Lean statements</a> · <a href="https://github.com/studer/maths-lab">Maths Lab framework</a> · <a href="https://github.com/studer/lean-benchmarks#what-to-compare">Full methodology</a></p>
+      </details>
+      <details id="sources"><summary>Original CSV files</summary><div id="files"></div></details>
+      <details id="nanoattention"><summary>NanoAttention decoding test</summary>
+        <p>This measures generation speed without Lean. NanoAttention 0.3.93 ran Meta Muse Glimmer 1.5 INT4 with its assistant, three repeats, 13 input tokens and 256 generated tokens per request.</p>
+        <p>One request reached 123.70 tok/s. Two reached 167.90 combined (83.95 each). Eight reached 222.24 combined (27.78 each).</p>
+      </details>
+    </section>
+  </main>
+  <footer><a href="https://studer.github.io/#projects">← All projects</a><a href="https://github.com/studer/lean-benchmarks#licence-and-data">Licence &amp; data</a></footer>
+  <dialog id="viewer" aria-labelledby="viewTitle">
+    <div class="bar"><h2 id="viewTitle"></h2><button id="close" aria-label="Close" autofocus>×</button></div>
+    <div id="content"></div>
+  </dialog>
+  <script src="trials.js"></script>
+  <script src="strategies.js"></script>
+  <script src="nano.js"></script>
+  <script src="suite.js"></script>
+  <script src="matched.js"></script>
+  <script src="muse-suite.js"></script>
+  <script src="think193.js"></script>
+  <script src="magnitude.js"></script>
+  <script src="pi.js"></script>
+  <script src="hybrid151.js"></script>
+  <script src="hybrid151-comparison.js"></script>
+  <script src="five.js"></script>
+  <script src="results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
