@@ -284,7 +284,7 @@ el('export').onclick = () => {
 
 // Preserve published links into the old long-form report.
 const hash = location.hash.slice(1);
-if (['nanoattention','sources'].includes(hash)) el(hash).open = true;
+if (['nanoattention','sources','learned'].includes(hash)) el(hash).open = true;
 const legacy = {nano:'nano-suite','same-seeds':'matched',hybridtable:'hybrid151'};
 const target = legacy[hash] || hash;
 const params = new URLSearchParams(location.search);

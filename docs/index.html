@@ -65,6 +65,24 @@
         </dl>
         <p>Some experiments reuse attempts. Adding their totals would count the same work twice. <a href="#methods">See scoring and source data ↓</a></p>
       </details>
+      <details id="learned">
+        <summary>What we learned <span>Muse EfficientThink Q4 won by 80 seconds. KLDQ beat it on four of five seeds.</span></summary>
+        <p>Six of the eight setups in the <a href="?study=main#results">main benchmark</a> produced verified proofs on all 15 attempts. Total time decided the winner.</p>
+        <dl>
+          <dt>One run tipped a close race</dt>
+          <dd><strong>Muse EfficientThink Q4</strong> finished in <strong>2h 18m 41s</strong>, just 80 seconds ahead of Muse KLDQ. KLDQ was quicker across the three problems on four of five seeds. On seed 550000, KLDQ took 24m 37s to solve <a href="?study=main&amp;query=Muse+Q4&amp;problem=30#results">#30</a>. EfficientThink took 11m 17s. With a margin that small, we’d repeat the test before picking a favourite.</dd>
+          <dt>Each finalist led on a different problem</dt>
+          <dd>On <a href="?study=matched#results">four fresh seeds</a>, all three finalists verified all 12 proofs. <strong>Muse UD-IQ3_XXS</strong> led on #1 and finished first overall in 1h 43m 49s. EfficientThink led on #30 and Mistral UD-IQ3_XXS on #83. Including the original seed, <a href="?study=five#results">Muse beat Mistral</a> by 19m 50s in total.</dd>
+          <dt>The fastest text generator finished last</dt>
+          <dd>Among the <a href="?study=nano-suite#results">Mistral Nano variants</a>, UD-IQ2_XXS generated 423 tokens per second but needed <strong>1h 33m 8s</strong> for three proofs. UD-IQ3_XXS generated 251 tokens per second and finished in <strong>23m 18s</strong>. UD-IQ2_XXS produced nearly seven times as many tokens to solve the same three problems.</dd>
+          <dt>Which compressed version would we try first?</dt>
+          <dd>UD-IQ3_XXS was quickest in both the Mistral Nano and <a href="?study=muse-suite#results">Muse Glimmer</a> tests. For <a href="?study=thinkingless#results">Muse Thinkingless</a>, Q4_K_M led with three proofs in 22m 57s. Both IQ2 versions timed out on all three. These tests used one seed each. The <a href="?study=magnitude#results">Magnitude runs</a> covered too few tasks to rank engines.</dd>
+          <dt>Maki finished nearly seven minutes before Pi</dt>
+          <dd>With the same Muse model and seed, <a href="?study=pi-comparison#results">Maki and Pi</a> both solved all three problems. <strong>Maki was faster on every problem</strong>, finishing in 21m 38s against Pi’s 28m 35s. We’d test more seeds to see whether that lead holds.</dd>
+          <dt>No strategy reached eight on #151</dt>
+          <dd>The parallel relay strategy failed to find seven people with no friendships between them in the <a href="?study=arms#results">300,000-token round</a>, then reached that milestone fastest in the <a href="?study=retries#results">two-hour round</a> at 18m 4s. Two of the three <a href="?study=hybrid151#results">Hybrid 2.1 trials</a> also reached seven. We stopped the <a href="?study=repairtable#results">guided repair run</a> early, so its effect over two hours remains unknown.</dd>
+        </dl>
+      </details>
     </section>
     <section id="results" aria-labelledby="heading">
       <div class="bar">
@@ -141,6 +159,6 @@
   <script src="hybrid151-comparison.js"></script>
   <script src="five.js"></script>
   <script src="results.js?v=d3d4749"></script>
-  <script src="app.js?v=d3d4749"></script>
+  <script src="app.js?v=learned1"></script>
 </body>
 </html>
