@@ -7,7 +7,7 @@
   <title>Lean Benchmarks — Théo Studer</title>
   <meta name="description" content="Search and compare local AI proof attempts on Apple silicon by model, engine, Lean statement and seed. Inspect individual trials and download results.">
   <link rel="icon" href="swiss.svg">
-  <link rel="stylesheet" href="styles.css?v=d3d4749">
+  <link rel="stylesheet" href="styles.css?v=guide1">
 </head>
 <body>
   <header>
@@ -24,6 +24,47 @@
         <p>How fast can local AI models find a proof that Lean accepts?</p>
         <small>Apple M5 Max &nbsp; · &nbsp; 64 GB unified memory</small>
       </div>
+    </section>
+    <section class="overview-guide" aria-labelledby="overview-title">
+      <div class="guide-heading">
+        <h2 id="overview-title">What we tested</h2>
+        <a href="#results">Jump to results ↓</a>
+      </div>
+      <p>We timed eight local AI setups as they tried to prove three statements about sums, differences and overlapping sets. Each setup tried each problem five times, with an hour per attempt. Lean, a computer program that checks each step of a proof, <strong>verified proofs in 118 of 120 attempts</strong>.</p>
+      <p>We then compared model variants, changed how the AI searched for proofs and tried a harder graph problem. Those experiments used different time limits, so compare setups within the same experiment.</p>
+
+      <details id="problems">
+        <summary>The four problems <span>What did the models have to prove?</span></summary>
+        <p>We chose three known results related to questions posed by Paul Erdős and a restricted case of a fourth. Lean checks only the exact statement we supplied. A verified proof here does not settle a broader conjecture.</p>
+        <dl>
+          <dt><a href="?problem=1#results">#1 · Distinct subset sums</a></dt>
+          <dd>Pick positive integers so that every selection has a different sum. For example, 1, 2 and 4 work, but 1, 2 and 3 fail because 1 + 2 = 3. Prove a lower bound on how large the biggest number must be as the set grows.</dd>
+          <dt><a href="?problem=30#results">#30 · Distinct differences</a></dt>
+          <dd>Pick whole numbers from 1 to <i>N</i> so that no two pairs have the same positive difference. Think of marks on a ruler where every distance is unique. Prove that at most √<i>N</i> + ∜<i>N</i> + 1 marks fit.</dd>
+          <dt><a href="?problem=83#results">#83 · Overlapping sets</a></dt>
+          <dd>Can you form 17 different teams of four from eight people so that any two teams share at least two players? Prove the general version for 4<i>n</i> people and teams of 2<i>n</i>, with the target number of teams given by a formula.</dd>
+          <dt><a href="?problem=151#results">#151 · Restricted graph</a></dt>
+          <dd>Imagine 28 people, each with six or seven friends in the room. No three are all friends with one another. An even number of people, at least 12, have seven friends each. Prove that you can always choose eight people with no friendships between them. Several runs reached seven. None reached eight.</dd>
+        </dl>
+        <p><a href="tasks.json">Read the exact Lean statements ↗</a></p>
+      </details>
+      <details id="experiments">
+        <summary>The experiments <span>What changed between tests?</span></summary>
+        <p>In the main benchmark, a program called Maki asked a model for proof steps and sent them to Lean for checking. If Lean rejected a step, the model could use that feedback to try again. We replayed successful proofs independently before counting them.</p>
+        <dl>
+          <dt>Which setups solve the most problems, and how fast?</dt>
+          <dd>The <a href="?study=main#results">main benchmark</a> compares eight combinations of model, software engine and settings. Each got 15 attempts. We ranked them by verified proofs, then by total time. Two attempts timed out and each counted for the full hour.</dd>
+          <dt>Does the result depend on the starting point?</dt>
+          <dd>A seed sets the starting point for the model’s random choices. Changing it can lead to a different proof. <a href="?study=matched#results">Shared seeds</a> tests three finalists on four fresh seeds. <a href="?study=five#results">Muse vs Mistral</a> includes the original selection seed as well. These runs allowed 15 minutes for #83 and an hour each for #1 and #30.</dd>
+          <dt>How much does the model version matter?</dt>
+          <dd>We tried different compressed versions of <a href="?study=nano-suite#results">Mistral 5 Nano</a>, <a href="?study=muse-suite#results">Muse Glimmer 1.5</a> and a modified model called <a href="?study=thinkingless#results">Muse Thinkingless</a>. These tests used one seed, so a single slow attempt can change the order. The <a href="?study=magnitude#results">Magnitude</a> engine tests covered only some tasks.</dd>
+          <dt>Does the software guiding the model matter?</dt>
+          <dd>The <a href="?study=pi-comparison#results">agent comparison</a> gave Maki and Pi the same Muse model, seed and Lean checker. Each program decided how to ask for proof steps and respond to feedback.</dd>
+          <dt>Can a different search strategy solve #151?</dt>
+          <dd>We tested working alone, exploring ideas in parallel and passing work between attempts. One round limited the workers to <a href="?study=arms#results">300,000 tokens</a> in total. A token is a small piece of text. The next round allowed <a href="?study=retries#results">two hours</a>. <a href="?study=hybrid151#results">Hybrid 2.1</a> tried the same strategy with three models. <a href="?study=repairtable#results">Guided repairs</a> tested editing failed drafts. We stopped that run early and compared only the first 63 minutes and 18 seconds of both runs.</dd>
+        </dl>
+        <p>Some experiments reuse attempts. Adding their totals would count the same work twice. <a href="#methods">See scoring and source data ↓</a></p>
+      </details>
     </section>
     <section id="results" aria-labelledby="heading">
       <div class="bar">
